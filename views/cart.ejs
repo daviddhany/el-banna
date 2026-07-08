@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<div class="m-page-head"><h1 data-i18n="cart">🛒 السلة</h1><p data-i18n="reviewBeforeCheckout">راجع المنتجات قبل إتمام الطلب</p></div>
+<div class="m-cart-layout">
+  <div class="m-cart-items">
+    <% if(!items.length){ %>
+    <div class="m-empty-cart"><h2 data-i18n="emptyCart">السلة فاضية</h2><a href="/products" class="m-btn-green" data-i18n="shopNow">تسوق الآن</a></div>
+    <% } else { %>
+    <% items.forEach((item,index)=>{ %>
+    <div class="m-cart-item">
+      <img src="<%= item.image %>" alt="" onerror="this.onerror=null;this.src='/public/images/logo.svg'">
+      <div>
+        <div class="m-cart-item-name" data-ar="<%= item.name %>" data-en="<%= item.nameEn||item.name %>"><%= item.name %></div>
+        <div class="m-cart-item-meta"><span data-i18n="size">المقاس</span>: <%= item.size||'-' %> | <span data-i18n="color">اللون</span>: <%= item.color||'-' %></div>
+        <div class="m-cart-item-meta"><%= item.quantity %> × <span class="money" data-price="<%= item.price %>"><%= formatPrice(item.price) %></span></div>
+        <div class="m-cart-item-price money" data-price="<%= item.subtotal %>"><%= formatPrice(item.subtotal) %></div>
+      </div>
+      <form method="post" action="/cart/remove/<%= index %>">
+        <button type="submit" class="m-cart-remove">✕</button>
+      </form>
+    </div>
+    <% }) %>
+    <% } %>
+  </div>
+  <div class="m-cart-summary">
+    <h2 style="font-family:Georgia,serif;font-size:18px;margin-bottom:16px" data-i18n="total">الإجمالي</h2>
+    <div class="m-summary-row"><span data-i18n="productsTotal">المنتجات</span><b class="money" data-price="<%= totals.itemsTotal %>"><%= formatPrice(totals.itemsTotal) %></b></div>
+    <div class="m-summary-row"><span data-i18n="delivery">التوصيل</span><b class="money" data-price="<%= totals.deliveryPrice %>"><%= formatPrice(totals.deliveryPrice) %></b></div>
+    <div class="m-summary-total"><span data-i18n="finalTotal">الإجمالي النهائي</span><span class="money" data-price="<%= totals.total %>"><%= formatPrice(totals.total) %></span></div>
+    <a href="/checkout" class="m-checkout-btn" data-i18n="checkout">إتمام الطلب ←</a>
+    <a href="/products" style="display:block;text-align:center;margin-top:10px;font-size:13px;color:var(--muted)" data-i18n="continueShopping">← كمّل التسوق</a>
+  </div>
+</div>
+<%- include('partials/footer') %>

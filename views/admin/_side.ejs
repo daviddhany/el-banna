@@ -1,0 +1,48 @@
+<button class="a-mobile-toggle" id="aMobileToggle" aria-label="القائمة">☰</button>
+<div class="a-side-overlay" id="aSideOverlay"></div>
+<aside class="a-side" id="aSide">
+  <div class="a-side-header">
+    <div class="a-logo-mark">E</div>
+    <div class="a-logo-text">
+      <b>EL BANNA</b>
+      <span>Admin Panel</span>
+    </div>
+    <button class="a-side-close" id="aSideClose" aria-label="إغلاق">×</button>
+  </div>
+  <nav class="a-nav">
+    <a href="/el-banna-dashboard" class="<%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>">📦 المنتجات</a>
+    <a href="/el-banna-dashboard/orders" class="<%= typeof activePage !== 'undefined' && activePage === 'orders' ? 'active' : '' %>">🛒 الطلبات</a>
+    <a href="/el-banna-dashboard/reports" class="<%= typeof activePage !== 'undefined' && activePage === 'reports' ? 'active' : '' %>">📊 التقارير</a>
+    <div class="a-nav-divider"></div>
+    <% if(!admin || ['super_admin','admin','manager'].includes(admin.role)){ %>
+    <a href="/el-banna-dashboard/products/new">➕ إضافة منتج</a>
+    <a href="/el-banna-dashboard/categories" class="<%= typeof activePage !== 'undefined' && activePage === 'categories' ? 'active' : '' %>">🗂️ الفئات</a>
+    <a href="/el-banna-dashboard/settings" class="<%= typeof activePage !== 'undefined' && activePage === 'settings' ? 'active' : '' %>">⚙️ الإعدادات</a>
+    <% } %>
+    <% if(admin && ['super_admin','admin'].includes(admin.role)){ %>
+    <a href="/el-banna-dashboard/admins" class="<%= typeof activePage !== 'undefined' && activePage === 'admins' ? 'active' : '' %>">👥 المستخدمين</a>
+    <% } %>
+    <div class="a-nav-divider"></div>
+    <a href="/" target="_blank">🌐 عرض الموقع</a>
+  </nav>
+  <div class="a-side-footer">
+    <div class="user-info"><%= admin && admin.username ? admin.username : '' %> · <%= admin && admin.role ? admin.role : '' %></div>
+    <form method="post" action="/el-banna-dashboard/logout">
+      <button type="submit" class="a-logout">تسجيل خروج</button>
+    </form>
+  </div>
+</aside>
+<script>
+(function(){
+  var side = document.getElementById('aSide');
+  var overlay = document.getElementById('aSideOverlay');
+  var toggle = document.getElementById('aMobileToggle');
+  var close = document.getElementById('aSideClose');
+  function openSide(){ side.classList.add('open'); overlay.classList.add('open'); }
+  function closeSide(){ side.classList.remove('open'); overlay.classList.remove('open'); }
+  if(toggle) toggle.addEventListener('click', openSide);
+  if(close) close.addEventListener('click', closeSide);
+  if(overlay) overlay.addEventListener('click', closeSide);
+  side.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeSide); });
+})();
+</script>

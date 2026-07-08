@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div style="max-width:1200px;margin:60px auto;padding:0 3%">
+  <div class="m-success-box">
+    <div class="m-success-icon">✅</div>
+    <h1 data-i18n="orderSent">تم إرسال طلبك بنجاح!</h1>
+    <p style="color:var(--muted);margin-bottom:14px" data-i18n="willContact">هنراجع الطلب ونتواصل معاك على رقم التليفون.</p>
+    <p style="font-size:13px;color:var(--muted)"><span data-i18n="orderNumber">رقم الطلب</span>: <b><%= order._id %></b></p>
+    <p style="font-size:18px;font-weight:800;color:var(--g700);margin:12px 0"><span data-i18n="total">الإجمالي</span>: <span class="money" data-price="<%= order.total %>"><%= formatPrice(order.total) %></span></p>
+    <a href="/products" class="m-btn-green" data-i18n="shopOther">تسوق منتجات أخرى</a>
+  </div>
+</div>
+<%- include('partials/footer') %>

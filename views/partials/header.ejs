@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
+<title><%= typeof title !== 'undefined' ? title : 'EL BANNA' %></title>
+<meta name="description" content="EL BANNA Casual Wear — Nilotic Modernism. ملابس رجالي فاخرة بخامات مصرية أصيلة. الإسكندرية.">
+<link rel="icon" href="/public/images/logo.png">
+<link rel="stylesheet" href="/public/css/style.css?v=20250627">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="m-topbar">
+  <span>📍 نص عنوان تجريبي هنا</span>
+  <div class="m-topbar-center">
+    <span>🕐 نص ساعات عمل تجريبي</span>
+    <span>📞 <a href="tel:034849620">رقم تجريبي</a></span>
+  </div>
+  <span><a href="https://www.facebook.com/elbannawear/" target="_blank">Facebook</a></span>
+</div>
+
+<!-- HEADER -->
+<header class="m-header" id="mHeader">
+  <!-- Actions Right -->
+  <div class="m-header-actions">
+    <button class="m-icon-btn" id="mSearchBtn" title="بحث">⌕</button>
+    <a href="/favorites" class="m-icon-btn" title="المفضلة" id="mFavBtn">
+      ♡<span class="m-badge" id="mFavBadge"></span>
+    </a>
+    <a href="/cart" class="m-cart-btn" id="mCartBtn">
+      🛒 <span data-i18n="cart">السلة</span>
+      <span class="m-badge" id="mCartBadge" style="position:static;display:inline;background:rgba(255,255,255,.3);border-radius:999px;padding:0 6px;font-size:11px" data-count="<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>"><%= typeof cartCount !== 'undefined' && cartCount > 0 ? cartCount : '' %></span>
+    </a>
+  </div>
+
+  <!-- Logo Center -->
+  <a class="m-logo" href="/" id="mLogo">
+    <img src="/public/images/logo.png" alt="EL BANNA" id="secretAdminLogo">
+    <div class="m-logo-text">
+      <b>EL BANNA</b>
+      <span>Nilotic Modernism</span>
+    </div>
+  </a>
+
+  <!-- Nav Left -->
+  <nav>
+    <ul class="m-nav" id="mNav">
+      <li><a href="/" data-i18n="home">الرئيسية</a></li>
+      <li><a href="/products" data-i18n="products">المنتجات</a></li>
+      <li><a href="/#new" data-i18n="newArrivals">وصل حديثًا</a></li>
+      <li><a href="/#contact" data-i18n="contact">تواصل معنا</a></li>
+      <li>
+        <span class="m-lang">
+          <a href="#" data-lang-link="ar" onclick="setLang('ar');return false;">AR</a>
+          <span>/</span>
+          <a href="#" data-lang-link="en" onclick="setLang('en');return false;">EN</a>
+        </span>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Mobile hamburger -->
+  <button class="m-mobile-btn" id="mMenuBtn" aria-label="القائمة">☰</button>
+</header>
+
+<!-- Search bar -->
+<div class="m-search-bar" id="mSearchBar">
+  <form action="/products" style="display:flex;gap:10px;width:100%">
+    <input name="q" data-placeholder-ar="ابحث عن منتج..." data-placeholder-en="Search products..." placeholder="ابحث عن منتج...">
+    <button type="submit" data-i18n="search">بحث</button>
+  </form>
+</div>

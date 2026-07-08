@@ -1,0 +1,124 @@
+<%- include('partials/header') %>
+
+<div class="m-page-head">
+  <h1 data-i18n="allProductsTitle">كل تشكيلة EL BANNA</h1>
+  <p data-i18n="allProductsText">اختار منتجك واطلب بسهولة</p>
+</div>
+
+<div class="m-catalog">
+  <!-- SIDEBAR -->
+  <aside class="m-sidebar" id="mSidebar">
+
+    <div class="m-sidebar-block">
+      <h4>الفئات</h4>
+      <ul class="m-cat-list">
+        <li class="m-cat-item <%= !cat ? 'active' : '' %>" onclick="location.href='/products'">
+          <div class="m-cat-item-left"><span class="m-cat-dot"></span> <span data-i18n="allCategories">كل الفئات</span></div>
+          <span class="m-cat-count"><%= products.length + (cat ? 0 : 0) %></span>
+        </li>
+        <%
+          const categoryOptions = settings&&settings.categoryOptions&&settings.categoryOptions.length ? settings.categoryOptions : ['قمصان','كنزات','بناطيل','أساسيات'];
+          const categoryOptionsEn = settings&&settings.categoryOptionsEn&&settings.categoryOptionsEn.length ? settings.categoryOptionsEn : categoryOptions;
+          const catCounts = {};
+          products.forEach(p=>{ catCounts[p.category]=(catCounts[p.category]||0)+1; });
+        %>
+        <% categoryOptions.forEach((c,i)=>{ const en=categoryOptionsEn[i]||c; %>
+        <li class="m-cat-item <%= cat===c ? 'active' : '' %>" onclick="location.href='/products?category=<%= encodeURIComponent(c) %>'">
+          <div class="m-cat-item-left">
+            <span class="m-cat-dot"></span>
+            <span data-ar="<%= c %>" data-en="<%= en %>"><%= c %></span>
+          </div>
+          <span class="m-cat-count"><%= catCounts[c]||0 %></span>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <div class="m-sidebar-block">
+      <h4>فلترة السعر</h4>
+      <form method="get" action="/products">
+        <% if(cat){ %><input type="hidden" name="category" value="<%= cat %>"><% } %>
+        <% if(q){ %><input type="hidden" name="q" value="<%= q %>"><% } %>
+        <div class="m-price-inputs">
+          <input type="number" name="min" value="<%= min||'' %>" data-placeholder-ar="أقل سعر" data-placeholder-en="Min price" placeholder="أقل سعر">
+          <span class="m-price-sep">–</span>
+          <input type="number" name="max" value="<%= max===999999?'':max %>" data-placeholder-ar="أعلى سعر" data-placeholder-en="Max price" placeholder="أعلى سعر">
+        </div>
+        <button type="submit" class="m-filter-btn" data-i18n="applyFilter">تطبيق</button>
+      </form>
+    </div>
+
+    <% if(cat||q||min){ %>
+    <div class="m-sidebar-block">
+      <h4>فلتر نشط</h4>
+      <% if(cat){ %><div style="font-size:13px;margin-bottom:6px;color:#7A1F1F;font-weight:700">📂 <%= cat %></div><% } %>
+      <% if(q){ %><div style="font-size:13px;margin-bottom:6px;color:#7A1F1F;font-weight:700">🔍 "<%= q %>"</div><% } %>
+      <a href="/products" class="m-filter-btn" style="display:block;text-align:center;text-decoration:none;background:#fff;color:#C0392B;border:1.5px solid #C0392B" data-i18n="clearFilter">✕ مسح الفلتر</a>
+    </div>
+    <% } %>
+
+  </aside>
+
+  <!-- PRODUCTS AREA -->
+  <div class="m-products-area">
+    <div class="m-toolbar">
+      <div class="m-toolbar-left">
+        <button class="m-mobile-filter-btn" id="mFilterToggle" onclick="document.getElementById('mSidebar').classList.toggle('open')">
+          ☰ <span data-i18n="filtersBtn">الفلاتر</span>
+        </button>
+        <span class="m-result-count"><%= products.length %> <span data-i18n="results">منتج</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <form method="get" action="/products" style="display:flex;gap:6px">
+          <% if(cat){ %><input type="hidden" name="category" value="<%= cat %>"><% } %>
+          <input type="text" name="q" value="<%= q %>" data-placeholder-ar="بحث..." data-placeholder-en="Search..." placeholder="بحث..." style="border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;font-family:inherit;background:var(--cream)">
+          <button type="submit" style="background:var(--g700);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer" data-i18n="search">بحث</button>
+        </form>
+        <select class="m-sort" id="mSort" onchange="sortProducts(this.value)">
+          <option value="newest">الأحدث</option>
+          <option value="price-asc">السعر: الأقل أولاً</option>
+          <option value="price-desc">السعر: الأعلى أولاً</option>
+        </select>
+      </div>
+    </div>
+
+    <% if(!products.length){ %>
+    <div class="m-empty"><h3>لا توجد منتجات مطابقة</h3><p style="color:var(--muted)"><a href="/products" style="color:var(--g700)">عرض كل المنتجات</a></p></div>
+    <% } else { %>
+
+    <%
+      const groupedProducts = {};
+      products.forEach(p=>{ const c=p.category||'منتجات أخرى'; if(!groupedProducts[c]) groupedProducts[c]=[]; groupedProducts[c].push(p); });
+    %>
+    <% Object.keys(groupedProducts).forEach(catName=>{ const list=groupedProducts[catName]; const firstProd=list[0]||{}; const catEn=firstProd.categoryEn||(settings.categoryOptionsEn&&settings.categoryOptions ? settings.categoryOptionsEn[(settings.categoryOptions||[]).indexOf(catName)] : '')||catName; %>
+      <div style="margin-bottom:8px;padding:10px 0 4px;border-bottom:2px solid var(--g100);display:flex;align-items:center;justify-content:space-between">
+        <h2 style="font-family:Georgia,serif;font-size:18px;color:var(--charcoal)" data-ar="<%= catName %>" data-en="<%= catEn %>"><%= catName %></h2>
+        <span style="font-size:12px;color:var(--muted)"><%= list.length %> منتج</span>
+      </div>
+      <div class="m-grid" style="margin-bottom:32px">
+        <% list.forEach(p=>{ %><%- include('partials/card',{p}) %><% }) %>
+      </div>
+    <% }) %>
+
+    <% } %>
+  </div>
+</div>
+
+<script>
+function sortProducts(val){
+  const url=new URL(window.location.href);
+  const cards=[...document.querySelectorAll('.m-grid .m-card')];
+  // simple client sort
+  cards.sort((a,b)=>{
+    const pa=parseFloat(a.querySelector('.m-card-price').dataset.price)||0;
+    const pb=parseFloat(b.querySelector('.m-card-price').dataset.price)||0;
+    return val==='price-asc'?pa-pb:val==='price-desc'?pb-pa:0;
+  });
+  document.querySelectorAll('.m-grid').forEach(g=>{
+    const groupCards=cards.filter(c=>g.contains(c));
+    groupCards.forEach(c=>g.appendChild(c));
+  });
+}
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %> — EL BANNA Admin</title><link rel="icon" href="/public/images/logo.svg"><link rel="stylesheet" href="/public/css/admin.css?v=20260630"></head>
+<body>
+<div class="a-layout">
+  <%- include('_side', {activePage:'categories'}) %>
+  <div class="a-main">
+    <div class="a-topbar"><h2>🗂️ إدارة الفئات</h2><span class="a-badge">EL BANNA ADMIN</span></div>
+    <div class="a-content">
+      <% if(error){ %><div class="a-error-box"><%= error %></div><% } %>
+      <div class="a-card" style="margin-bottom:20px">
+        <div class="a-card-head"><h3>إضافة فئة جديدة</h3></div>
+        <form method="post" action="/el-banna-dashboard/categories" class="a-compact-form" style="grid-template-columns:1fr 1fr auto;border:none;border-radius:0;box-shadow:none;padding:20px">
+          <label class="a-label">اسم الفئة (عربي) *<input class="a-input" name="category" required placeholder="مثال: قمصان كتان"></label>
+          <label class="a-label">Category (English) *<input class="a-input" name="categoryEn" required placeholder="e.g. Linen Shirts"></label>
+          <div style="padding-top:22px"><button type="submit" class="a-btn a-btn-g">+ إضافة</button></div>
+        </form>
+      </div>
+      <div class="a-card">
+        <div class="a-card-head"><h3>الفئات الحالية</h3></div>
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead><tr><th>الفئة (عربي)</th><th>Category (English)</th><th>المنتجات</th><th>حذف</th></tr></thead>
+            <tbody>
+              <% const cats=settings.categoryOptions&&settings.categoryOptions.length?settings.categoryOptions:[]; const catsEn=settings.categoryOptionsEn&&settings.categoryOptionsEn.length?settings.categoryOptionsEn:cats; %>
+              <% if(!cats.length){ %><tr><td colspan="4" class="a-empty-row">لا توجد فئات — أضف أول فئة من الفورم أعلى</td></tr><% } %>
+              <% cats.forEach((c,i)=>{ %><tr>
+                <td><strong><%= c %></strong></td>
+                <td><%= catsEn[i]||c %></td>
+                <td><span style="font-weight:700;color:var(--g700)"><%= counts[c]||0 %></span> منتج</td>
+                <td>
+                  <form class="a-inline" method="post" action="/el-banna-dashboard/categories?_method=DELETE" onsubmit="return confirm('حذف الفئة؟ المنتجات ستتحول لـ منتجات أخرى')">
+                    <input type="hidden" name="category" value="<%= c %>">
+                    <button type="submit" class="a-btn a-btn-red a-btn-sm">حذف</button>
+                  </form>
+                </td>
+              </tr><% }) %>
+            </tbody>
+          </table>
+        </div>
+        <p class="a-muted">عند حذف فئة، المنتجات فيها تتحول تلقائياً لـ "منتجات أخرى" ولا تُحذف.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

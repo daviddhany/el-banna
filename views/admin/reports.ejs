@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %> — EL BANNA Admin</title><link rel="icon" href="/public/images/logo.svg"><link rel="stylesheet" href="/public/css/admin.css?v=20260630"></head>
+<body>
+<div class="a-layout">
+  <%- include('_side', {activePage:'reports'}) %>
+  <div class="a-main">
+    <div class="a-topbar"><h2>📊 التقارير والمبيعات</h2><span class="a-badge">EL BANNA ADMIN</span></div>
+    <div class="a-content">
+      <div class="a-stats">
+        <div class="a-stat"><label>مبيعات اليوم</label><b><%= formatPrice(stats.todaySales) %></b></div>
+        <div class="a-stat blue"><label>مبيعات الشهر</label><b><%= formatPrice(stats.monthSales) %></b></div>
+        <div class="a-stat orange"><label>إجمالي المبيعات</label><b><%= formatPrice(stats.totalSales) %></b></div>
+        <div class="a-stat"><label>عدد الطلبات</label><b><%= stats.ordersCount %></b></div>
+        <div class="a-stat blue"><label>متوسط الطلب</label><b><%= formatPrice(stats.averageOrder) %></b></div>
+        <div class="a-stat red"><label>طلبات مفتوحة</label><b><%= stats.pendingCount %></b></div>
+        <div class="a-stat"><label>عدد المنتجات</label><b><%= stats.productsCount %></b></div>
+      </div>
+      <div class="a-report-panels">
+        <div class="a-report-card">
+          <h2>الطلبات حسب الحالة</h2>
+          <table class="a-table"><thead><tr><th>الحالة</th><th>العدد</th></tr></thead><tbody>
+            <% Object.keys(STATUS_LABELS).forEach(s=>{ %><tr><td><%= STATUS_LABELS[s] %></td><td><strong style="color:var(--g700)"><%= stats.byStatus[s]||0 %></strong></td></tr><% }) %>
+          </tbody></table>
+        </div>
+        <div class="a-report-card">
+          <h2>أفضل المنتجات مبيعًا</h2>
+          <% if(!topProducts.length){ %><p style="color:var(--muted);text-align:center;padding:30px">لا توجد مبيعات بعد.</p>
+          <% } else { %><table class="a-table"><thead><tr><th>المنتج</th><th>الكمية</th><th>المبيعات</th></tr></thead><tbody>
+            <% topProducts.forEach(p=>{ %><tr><td><strong><%= p.name %></strong></td><td><%= p.qty %></td><td style="color:var(--g700);font-weight:700"><%= formatPrice(p.total) %></td></tr><% }) %>
+          </tbody></table><% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

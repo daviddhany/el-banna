@@ -1,0 +1,5 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#7A1F1F" rx="20"/>
+  <text x="100" y="105" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" fill="white" text-anchor="middle" letter-spacing="2">E</text>
+  <text x="100" y="148" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="rgba(255,255,255,0.75)" text-anchor="middle" letter-spacing="3">EL BANNA</text>
+</svg>

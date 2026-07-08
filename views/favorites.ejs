@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+<div class="m-favs-page">
+  <div style="text-align:center;margin-bottom:36px">
+    <div class="m-section-eyebrow">المفضلة</div>
+    <h1 style="font-family:Georgia,serif;font-size:30px;color:var(--charcoal);margin-top:10px" id="favTitle">❤️ المفضلة</h1>
+  </div>
+  <div class="m-favs-grid" id="mFavsGrid"></div>
+  <div id="mFavsEmpty" class="m-favs-empty" style="display:none">
+    <div class="m-favs-empty-icon">🤍</div>
+    <h2 id="favsEmptyTitle">مفيش منتجات في المفضلة لسه</h2>
+    <p id="favsEmptySub">اضغط على القلب على أي منتج لحفظه هنا</p>
+    <a href="/products" id="favsBrowseBtn">تصفح المنتجات</a>
+  </div>
+</div>
+<script>
+(function(){
+  function getLang(){ return localStorage.getItem('elBannaLang')||'ar'; }
+  function getFavs(){ try{return JSON.parse(localStorage.getItem('el_banna_favs')||'[]')}catch(e){return[]} }
+  function removeFav(id){ var favs=getFavs().filter(f=>f.id!==id); localStorage.setItem('el_banna_favs',JSON.stringify(favs)); render(); }
+  window.removeFav=removeFav;
+  function render(){
+    var lang=getLang(); var favs=getFavs();
+    var grid=document.getElementById('mFavsGrid'); var empty=document.getElementById('mFavsEmpty');
+    if(!favs.length){ grid.innerHTML=''; empty.style.display='block'; return; }
+    empty.style.display='none';
+    grid.innerHTML=favs.map(f=>{
+      var name=lang==='en'&&f.nameEn?f.nameEn:f.name||'';
+      var price=lang==='en'?Number(f.price||0).toLocaleString('en-US')+' EGP':Number(f.price||0).toLocaleString('ar-EG')+' جنيه';
+      return `<div class="m-fav-card"><a href="${f.url}"><img src="${f.image}" onerror="this.src='/public/images/logo.svg'" alt=""></a><div class="m-fav-card-body"><div class="m-fav-card-name">${name}</div><div class="m-fav-card-price">${price}</div><div class="m-fav-card-actions"><a href="${f.url}" class="m-fav-buy">${lang==='en'?'Buy Now →':'اشتري دلوقتي ←'}</a><button class="m-fav-remove" onclick="removeFav('${f.id.replace(/'/g,"\\'")}')">✕</button></div></div></div>`;
+    }).join('');
+  }
+  render();
+  window.addEventListener('el-banna-lang-change', render);
+})();
+</script>
+<%- include('partials/footer') %>

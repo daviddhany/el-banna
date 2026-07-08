@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %> — EL BANNA Admin</title><link rel="icon" href="/public/images/logo.svg"><link rel="stylesheet" href="/public/css/admin.css?v=20260630"></head>
+<body>
+<div class="a-layout">
+  <%- include('_side', {activePage:'orders'}) %>
+  <div class="a-main">
+    <div class="a-topbar"><h2>🛒 طلبات العملاء</h2><span class="a-badge">EL BANNA ADMIN</span></div>
+    <div class="a-content">
+      <div class="a-order-tabs">
+        <a href="/el-banna-dashboard/orders" class="a-btn <%= status==='active'?'a-btn-g':'a-btn-gray' %>">الحالية</a>
+        <% ['pending','processing','shipped','done','cancelled'].forEach(s=>{ %><a href="/el-banna-dashboard/orders?status=<%= s %>" class="a-btn <%= status===s?'a-btn-g':'a-btn-gray' %>"><%= STATUS_LABELS[s] %></a><% }) %>
+      </div>
+      <% if(!orders.length){ %><div style="text-align:center;padding:60px 20px;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px solid var(--border)">لا توجد طلبات في هذا القسم حالياً.</div>
+      <% } else { orders.forEach(order=>{ %>
+      <div class="a-order-card">
+        <div class="a-order-head">
+          <div><div class="a-order-id">#{<%= order._id %>}</div><div style="font-size:13px;margin-top:2px">الحالة: <strong style="color:var(--g700)"><%= STATUS_LABELS[order.status]||order.status %></strong></div></div>
+          <div class="a-order-total"><%= formatPrice(order.total) %></div>
+        </div>
+        <div class="a-order-meta">
+          <span><b>العميل:</b> <%= order.customerName %></span>
+          <span><b>الموبايل:</b> <%= order.phone %></span>
+          <span style="grid-column:1/-1"><b>العنوان:</b> <%= order.address %></span>
+          <% if(order.notes){ %><span style="grid-column:1/-1"><b>ملاحظات:</b> <%= order.notes %></span><% } %>
+        </div>
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead><tr><th>الصورة</th><th>المنتج</th><th>مقاس</th><th>لون</th><th>كمية</th><th>إجمالي</th></tr></thead>
+            <tbody>
+              <% order.items.forEach(item=>{ %><tr>
+                <td><img src="<%= item.image %>" style="width:44px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border)" onerror="this.src='/public/images/logo.svg'" alt=""></td>
+                <td><strong><%= item.name %></strong></td>
+                <td><%= item.size||'—' %></td>
+                <td><%= item.color||'—' %></td>
+                <td><strong><%= item.quantity %></strong></td>
+                <td style="font-weight:700;color:var(--g700)"><%= formatPrice(item.subtotal) %></td>
+              </tr><% }) %>
+            </tbody>
+          </table>
+        </div>
+        <div class="a-status-form">
+          <form method="post" action="/el-banna-dashboard/orders/<%= order._id %>/status" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <input type="hidden" name="backStatus" value="<%= status %>">
+            <select class="a-status-select" name="status">
+              <% ['pending','processing','shipped','done','cancelled'].forEach(s=>{ %><option value="<%= s %>" <%= order.status===s?'selected':'' %>><%= STATUS_LABELS[s] %></option><% }) %>
+            </select>
+            <label class="a-mini-check"><input type="checkbox" name="notifyCustomer" checked> إرسال واتساب للعميل</label>
+            <button type="submit" class="a-btn a-btn-g a-btn-sm">تحديث الحالة</button>
+          </form>
+        </div>
+      </div>
+      <% }) } %>
+    </div>
+  </div>
+</div>
+</body>
+</html>

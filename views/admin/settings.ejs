@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %> — EL BANNA Admin</title><link rel="icon" href="/public/images/logo.svg"><link rel="stylesheet" href="/public/css/admin.css?v=20260630"></head>
+<body>
+<div class="a-layout">
+  <%- include('_side', {activePage:'settings'}) %>
+  <div class="a-main">
+    <div class="a-topbar"><h2>⚙️ إعدادات الواجهة</h2><span class="a-badge">EL BANNA ADMIN</span></div>
+    <div class="a-content">
+      <% if(typeof error !== 'undefined' && error){ %><div class="a-error-box">⚠️ <%= error %></div><% } %>
+      <form class="a-form" method="post" enctype="multipart/form-data" action="/el-banna-dashboard/settings">
+        <label class="a-label">النص الصغير فوق الهيرو (عربي)<input class="a-input" name="heroEyebrow" value="<%= settings.heroEyebrow||'' %>" placeholder="EL BANNA CASUAL WEAR"></label>
+        <label class="a-label">Hero eyebrow (English)<input class="a-input" name="heroEyebrowEn" value="<%= settings.heroEyebrowEn||settings.heroEyebrow||'' %>"></label>
+        <label class="a-label">عنوان الهيرو (عربي)<input class="a-input" name="heroTitle" value="<%= settings.heroTitle||'' %>" placeholder="Nilotic Modernism"></label>
+        <label class="a-label">Hero title (English)<input class="a-input" name="heroTitleEn" value="<%= settings.heroTitleEn||settings.heroTitle||'' %>"></label>
+        <label class="a-label a-form-full">وصف الهيرو (عربي)<textarea class="a-textarea" name="heroSubtitle"><%= settings.heroSubtitle||'' %></textarea></label>
+        <label class="a-label a-form-full">Hero subtitle (English)<textarea class="a-textarea" name="heroSubtitleEn"><%= settings.heroSubtitleEn||settings.heroSubtitle||'' %></textarea></label>
+        <label class="a-label">نص زر التسوق (عربي)<input class="a-input" name="heroPrimaryText" value="<%= settings.heroPrimaryText||'تسوق الآن' %>"></label>
+        <label class="a-label">Shop button (English)<input class="a-input" name="heroPrimaryTextEn" value="<%= settings.heroPrimaryTextEn||'Shop Now' %>"></label>
+        <label class="a-label">سعر التوصيل (جنيه)<input class="a-input" type="number" name="deliveryPrice" value="<%= settings.deliveryPrice||0 %>"></label>
+        <label class="a-label">عنوان القسم الرئيسي<input class="a-input" name="homeNoteTitle" value="<%= settings.homeNoteTitle||'' %>"></label>
+        <label class="a-label">Home note title (English)<input class="a-input" name="homeNoteTitleEn" value="<%= settings.homeNoteTitleEn||'' %>"></label>
+        <label class="a-label a-form-full">نص القسم الرئيسي<input class="a-input" name="homeNoteText" value="<%= settings.homeNoteText||'' %>"></label>
+        <label class="a-label a-form-full">المقاسات العامة (افصل بفاصلة)<textarea class="a-textarea" name="defaultSizes" style="min-height:70px"><%= (settings.defaultSizes&&settings.defaultSizes.length?settings.defaultSizes:['S','M','L','XL','XXL']).join(', ') %></textarea></label>
+        <label class="a-label a-form-full">الفئات العامة (عربي، افصل بفاصلة)<textarea class="a-textarea" name="categoryOptions" style="min-height:70px"><%= (settings.categoryOptions&&settings.categoryOptions.length?settings.categoryOptions:['قمصان','بناطيل']).join(', ') %></textarea></label>
+        <label class="a-label a-form-full">Categories (English, comma separated)<textarea class="a-textarea" name="categoryOptionsEn" style="min-height:70px"><%= (settings.categoryOptionsEn&&settings.categoryOptionsEn.length?settings.categoryOptionsEn:['Shirts','Trousers']).join(', ') %></textarea><small style="color:var(--muted)">نفس الترتيب زي العربي</small></label>
+        <label class="a-label a-form-full">صور الهيرو Carousel (ارفع أكثر من صورة)<input type="file" name="heroImageFiles" multiple accept="image/*" style="border:1.5px solid var(--border);border-radius:8px;padding:8px;background:var(--cream);width:100%"></label>
+        <% const heroImgs=(settings.heroImages&&settings.heroImages.length?settings.heroImages:[settings.heroImage]).filter(Boolean); %>
+        <% if(heroImgs.length){ %>
+        <div class="a-imgs-block a-form-full">
+          <h3>صور الهيرو الحالية</h3>
+          <div class="a-imgs-grid">
+            <% heroImgs.forEach(img=>{ %><div class="a-img-item"><img src="<%= img %>" onerror="this.src='/public/images/logo.svg'" alt=""><label class="a-img-item-label"><input type="checkbox" name="removeHeroImages" value="<%= img %>"> حذف</label></div><% }) %>
+          </div>
+        </div>
+        <% } %>
+        <div class="a-form-actions a-form-full">
+          <button type="submit" class="a-btn a-btn-g">💾 حفظ الإعدادات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

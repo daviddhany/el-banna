@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %> — EL BANNA Admin</title>
+<link rel="icon" href="/public/images/logo.svg">
+<link rel="stylesheet" href="/public/css/admin.css?v=20260630">
+</head>
+<body>
+<div class="a-layout">
+  <%- include('_side') %>
+  <div class="a-main">
+    <div class="a-topbar">
+      <h2><%= title %></h2>
+      <div class="a-topbar-right">
+        <a href="/el-banna-dashboard" class="a-btn a-btn-gray a-btn-sm">← رجوع</a>
+      </div>
+    </div>
+    <div class="a-content">
+      <% if(typeof error !== 'undefined' && error){ %>
+      <div class="a-error-box" style="margin-bottom:16px">⚠️ <%= error %></div>
+      <% } %>
+      <form class="a-form" method="post" enctype="multipart/form-data"
+        action="<%= product ? '/el-banna-dashboard/products/'+product._id+'?_method=PUT' : '/el-banna-dashboard/products' %>">
+
+        <label class="a-label">اسم المنتج (عربي) *<input class="a-input" name="name" required value="<%= product?product.name:'' %>" placeholder="مثال: قميص كتان سيج"></label>
+        <label class="a-label">Product Name (English)<input class="a-input" name="nameEn" value="<%= product&&product.nameEn?product.nameEn:'' %>" placeholder="e.g. Sage Linen Shirt"></label>
+
+        <%
+          const categoryOptions = settings&&settings.categoryOptions&&settings.categoryOptions.length ? settings.categoryOptions : ['قمصان','كنزات','بناطيل','أساسيات'];
+          const categoryOptionsEn = settings&&settings.categoryOptionsEn&&settings.categoryOptionsEn.length ? settings.categoryOptionsEn : categoryOptions;
+        %>
+        <label class="a-label">الفئة *
+          <select class="a-select" name="category" required onchange="syncCatEn(this)">
+            <option value="">— اختار الفئة —</option>
+            <% categoryOptions.forEach((c,i)=>{ const en=categoryOptionsEn[i]||c; %>
+              <option value="<%= c %>" data-en="<%= en %>" <%= product&&product.category===c?'selected':'' %>><%= c %> / <%= en %></option>
+            <% }) %>
+            <% if(product&&product.category&&!categoryOptions.includes(product.category)){ %>
+              <option value="<%= product.category %>" selected><%= product.category %></option>
+            <% } %>
+          </select>
+          <small style="color:var(--muted);font-size:11px"><a href="/el-banna-dashboard/categories" style="color:var(--g700)">+ إضافة فئة جديدة</a></small>
+        </label>
+        <label class="a-label">Category (English)<input class="a-input" id="catEnInput" name="categoryEn" value="<%= product&&product.categoryEn?product.categoryEn:'' %>"></label>
+
+        <label class="a-label">السعر (جنيه) *<input class="a-input" type="number" name="price" required value="<%= product?product.price:'' %>" placeholder="1250"></label>
+        <label class="a-label">السعر قبل الخصم<input class="a-input" type="number" name="oldPrice" value="<%= product&&product.oldPrice?product.oldPrice:'' %>" placeholder="1500"></label>
+        <label class="a-label">نص العرض (عربي)<input class="a-input" name="offerText" value="<%= product&&product.offerText?product.offerText:'' %>" placeholder="اشتري 2 وخد خصم 50%"></label>
+        <label class="a-label">Offer text (English)<input class="a-input" name="offerTextEn" value="<%= product&&product.offerTextEn?product.offerTextEn:'' %>" placeholder="Buy 2 get 50% off"></label>
+        <label class="a-label">عدد قطع العرض<input class="a-input" type="number" min="0" name="offerBuyQty" value="<%= product&&product.offerBuyQty?product.offerBuyQty:'' %>"></label>
+        <label class="a-label">نسبة الخصم %<input class="a-input" type="number" min="0" max="100" name="offerDiscountPercent" value="<%= product&&product.offerDiscountPercent?product.offerDiscountPercent:'' %>"></label>
+        <label class="a-label">الكمية المتاحة<input class="a-input" type="number" name="stock" value="<%= product?product.stock:1 %>"></label>
+        <div></div><!-- spacer -->
+
+        <label class="a-label a-form-full">الوصف (عربي)<textarea class="a-textarea" name="description"><%= product?product.description:'' %></textarea></label>
+        <label class="a-label a-form-full">Description (English)<textarea class="a-textarea" name="descriptionEn" placeholder="English product description"><%= product&&product.descriptionEn?product.descriptionEn:'' %></textarea></label>
+
+        <!-- IMAGE UPLOAD -->
+        <div class="a-drop-zone a-form-full" id="aDropZone">
+          📸 اسحب الصور هنا أو اضغط للاختيار
+          <input id="aImgInput" type="file" name="images" multiple accept="image/*">
+        </div>
+        <div class="a-preview-grid" id="aPreview"></div>
+
+        <!-- SIZES -->
+        <div class="a-option-block a-form-full">
+          <h3>المقاسات المتاحة</h3>
+          <%
+            const selSizes = product&&product.sizes ? product.sizes : [];
+            const defSizes = settings&&settings.defaultSizes&&settings.defaultSizes.length ? settings.defaultSizes : ['S','M','L','XL','XXL','3XL'];
+            const allSizes = [...new Set([...defSizes,...selSizes])];
+          %>
+          <div class="a-checkbox-grid">
+            <% allSizes.forEach(sz=>{ %>
+              <label class="a-checkbox-label">
+                <input type="checkbox" name="sizes" value="<%= sz %>" <%= product&&(product.sizes||[]).includes(sz)?'checked':'' %>>
+                <%= sz %>
+              </label>
+            <% }) %>
+          </div>
+          <label class="a-label" style="margin-top:12px">مقاسات إضافية لهذا المنتج (افصل بفاصلة)
+            <input class="a-input" name="customSizes" placeholder="مثال: Free Size, 5XL">
+          </label>
+        </div>
+
+        <!-- COLOR IMAGES -->
+        <div class="a-option-block a-form-full">
+          <h3>صور الألوان (اختياري)</h3>
+          <p>اكتب اسم اللون عربي وإنجليزي وارفع صورته — العميل يضغط عليه فتتغير الصورة</p>
+          <div id="aColorRows">
+            <div class="a-color-row">
+              <input class="a-input" name="colorImageNames" placeholder="اللون عربي: أخضر">
+              <input class="a-input" name="colorImageNamesEn" placeholder="Color: Green">
+              <input type="file" name="colorImages" accept="image/*">
+            </div>
+            <div class="a-color-row">
+              <input class="a-input" name="colorImageNames" placeholder="اللون عربي: أبيض">
+              <input class="a-input" name="colorImageNamesEn" placeholder="Color: White">
+              <input type="file" name="colorImages" accept="image/*">
+            </div>
+          </div>
+          <button type="button" class="a-btn a-btn-gray a-btn-sm" onclick="addColorRow()" style="margin-top:10px">+ إضافة لون</button>
+        </div>
+
+        <!-- EXISTING COLOR IMAGES -->
+        <% if(product&&product.colorImages&&product.colorImages.length){ %>
+        <div class="a-imgs-block a-form-full">
+          <h3>صور الألوان الحالية — علّم على اللي عايز تحذفه</h3>
+          <div class="a-imgs-grid">
+            <% product.colorImages.forEach(item=>{ %>
+            <div class="a-img-item">
+              <img src="<%= item.image %>" alt="<%= item.color %>" onerror="this.src='/public/images/logo.svg'">
+              <b style="font-size:11px;display:block;margin-top:4px;color:var(--ink)"><%= item.color %></b>
+              <label class="a-img-item-label">
+                <input type="checkbox" name="removeColorImages" value='<%- JSON.stringify({color:item.color,image:item.image}) %>'> حذف
+              </label>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- EXISTING PRODUCT IMAGES -->
+        <% if(product&&product.images&&product.images.length){ %>
+        <div class="a-imgs-block a-form-full">
+          <h3>صور المنتج الحالية — علّم على اللي عايز تحذفه</h3>
+          <div class="a-imgs-grid">
+            <% product.images.forEach(img=>{ %>
+            <div class="a-img-item">
+              <img src="<%= img %>" alt="صورة المنتج" onerror="this.src='/public/images/logo.svg'">
+              <label class="a-img-item-label">
+                <input type="checkbox" name="removeImages" value="<%= img %>"> حذف
+              </label>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- FLAGS -->
+        <div class="a-checks a-form-full">
+          <label class="a-check-label"><input type="checkbox" name="featured" <%= product&&product.featured?'checked':'' %>> ⭐ مميز</label>
+          <label class="a-check-label"><input type="checkbox" name="bestSeller" <%= product&&product.bestSeller?'checked':'' %>> 🔥 الأكثر طلبًا</label>
+          <label class="a-check-label"><input type="checkbox" name="newArrival" <%= product&&product.newArrival?'checked':'' %>> ✨ وصل حديثًا</label>
+          <label class="a-check-label"><input type="checkbox" name="offer" <%= product&&product.offer?'checked':'' %>> 🎁 عليه عرض</label>
+          <label class="a-check-label"><input type="checkbox" name="active" <%= !product||product.active?'checked':'' %>> 👁️ ظاهر في الموقع</label>
+        </div>
+
+        <div class="a-form-actions a-form-full">
+          <a href="/el-banna-dashboard" class="a-btn a-btn-gray">إلغاء</a>
+          <button type="submit" class="a-btn a-btn-g" id="saveBtn" onclick="showSaving(this)">💾 حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+function showSaving(btn){
+  setTimeout(()=>{
+    btn.disabled = true;
+    btn.textContent = '⏳ جاري الرفع... قد يستغرق دقيقة';
+    btn.style.background = '#C0605A';
+  }, 50);
+}
+function syncCatEn(sel){ const inp=document.getElementById('catEnInput'); const opt=sel.options[sel.selectedIndex]; if(inp&&opt&&opt.dataset.en) inp.value=opt.dataset.en; }
+function addColorRow(){ const w=document.getElementById('aColorRows'); const d=document.createElement('div'); d.className='a-color-row'; d.innerHTML='<input class="a-input" name="colorImageNames" placeholder="اللون عربي"><input class="a-input" name="colorImageNamesEn" placeholder="Color English"><input type="file" name="colorImages" accept="image/*"><button type="button" class="a-btn a-btn-red a-btn-sm" onclick="this.parentElement.remove()">✕</button>'; w.appendChild(d); }
+document.addEventListener('DOMContentLoaded',()=>{
+  const sel=document.querySelector('select[name="category"]'); if(sel) syncCatEn(sel);
+  const inp=document.getElementById('aImgInput');
+  const prev=document.getElementById('aPreview');
+  const zone=document.getElementById('aDropZone');
+  if(!inp||!prev||!zone) return;
+  inp.addEventListener('change',()=>{
+    prev.innerHTML='';
+    Array.from(inp.files).forEach(f=>{
+      if(!f.type.startsWith('image/')) return;
+      const c=document.createElement('div'); c.className='a-preview-card';
+      const img=document.createElement('img'); img.src=URL.createObjectURL(f);
+      const s=document.createElement('span'); s.textContent=f.name;
+      c.appendChild(img); c.appendChild(s); prev.appendChild(c);
+    });
+  });
+  ['dragenter','dragover'].forEach(e=>zone.addEventListener(e,ev=>{ ev.preventDefault(); zone.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(e=>zone.addEventListener(e,ev=>{ ev.preventDefault(); zone.classList.remove('drag'); }));
+  zone.addEventListener('drop',e=>{ inp.files=e.dataTransfer.files; inp.dispatchEvent(new Event('change')); });
+});
+</script>
+</body>
+</html>

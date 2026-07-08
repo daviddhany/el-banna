@@ -1,0 +1,42 @@
+<% const pNameAr = p.name || ''; const pNameEn = p.nameEn || p.name || ''; %>
+<% const discount = p.oldPrice && Number(p.oldPrice) > Number(p.price) ? Math.round(((Number(p.oldPrice)-Number(p.price))/Number(p.oldPrice))*100) : 0; %>
+<% const autoOffer = p.offerBuyQty && p.offerDiscountPercent ? ('اشتري '+p.offerBuyQty+' وخد خصم '+p.offerDiscountPercent+'%') : ''; %>
+<% const autoOfferEn = p.offerBuyQty && p.offerDiscountPercent ? ('Buy '+p.offerBuyQty+' get '+p.offerDiscountPercent+'% off') : ''; %>
+<div class="m-card">
+  <div class="m-card-img">
+    <a href="/product/<%= p._id %>">
+      <img src="<%= (p.images&&p.images[0])||'/public/images/logo.svg' %>" alt="<%= pNameAr %>" loading="lazy" onerror="this.onerror=null;this.src='/public/images/logo.svg'">
+    </a>
+    <% if(discount){ %><div class="m-card-badge sale">-<%= discount %>%</div>
+    <% } else if(p.offer){ %><div class="m-card-badge sale" data-ar="<%= p.offerText||autoOffer||'عرض' %>" data-en="<%= p.offerTextEn||autoOfferEn||'Offer' %>"><%= p.offerText||autoOffer||'عرض' %></div>
+    <% } else if(p.newArrival){ %><div class="m-card-badge new" data-i18n="new">جديد</div><% } %>
+    <button class="m-card-fav fav-btn"
+      data-fav-id="<%= p._id %>"
+      data-fav-name="<%= (p.name||'').replace(/"/g,'&quot;') %>"
+      data-fav-name-en="<%= (p.nameEn||p.name||'').replace(/"/g,'&quot;') %>"
+      data-fav-price="<%= p.price %>"
+      data-fav-old-price="<%= p.oldPrice||'' %>"
+      data-fav-image="<%= (p.images&&p.images[0])||'/public/images/logo.svg' %>"
+      data-fav-url="/product/<%= p._id %>"
+      onclick="toggleFav(this); event.stopPropagation();"
+      title="أضف للمفضلة">♡</button>
+    <a href="/product/<%= p._id %>" class="m-card-quick" data-i18n="viewProduct">عرض المنتج ←</a>
+  </div>
+  <div class="m-card-body">
+    <div class="m-card-cat" data-ar="<%= p.category||'' %>" data-en="<%= p.categoryEn||p.category||'' %>"><%= p.category||'' %></div>
+    <div class="m-card-name" data-ar="<%= pNameAr %>" data-en="<%= pNameEn %>"><%= pNameAr %></div>
+    <div class="m-card-bottom">
+      <div>
+        <div class="m-card-price money" data-price="<%= p.price %>"><%= formatPrice(p.price) %></div>
+        <% if(p.oldPrice){ %><div class="m-card-old money" data-price="<%= p.oldPrice %>"><%= formatPrice(p.oldPrice) %></div><% } %>
+      </div>
+      <% if(p.sizes&&p.sizes.length){ %>
+      <div class="m-card-sizes">
+        <% p.sizes.slice(0,3).forEach(s=>{ %><span class="m-card-sz"><%= s %></span><% }) %>
+        <% if(p.sizes.length>3){ %><span class="m-card-sz">+<%= p.sizes.length-3 %></span><% } %>
+      </div>
+      <% } %>
+    </div>
+    <div class="m-card-delivery" data-i18n="deliveryLine">🚚 التوصيل خلال 2 – 4 أيام</div>
+  </div>
+</div>

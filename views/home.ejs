@@ -1,0 +1,150 @@
+<%- include('partials/header') %>
+
+<% const heroImgs = (settings.heroImages&&settings.heroImages.length ? settings.heroImages : [settings.heroImage]).filter(Boolean); %>
+<% const catTr = {'رجالي':'Men','حريمي':'Women','أطفالي':'Kids','تيشيرتات':'T-Shirts','قمصان':'Shirts','بناطيل':'Trousers','جينز':'Jeans','أطقم':'Sets','جاكيتات':'Outerwear','أساسيات':'Basics','إكسسوارات':'Accessories','منتجات أخرى':'Other'}; %>
+<% const toCatEn = v => catTr[v]||v||''; %>
+
+<!-- HERO -->
+<section class="m-hero" id="mHero">
+  <% if(heroImgs.length){ heroImgs.forEach((img,i)=>{ %>
+    <img class="m-hero-slide <%= i===0?'active':'' %>" src="<%= img %>" alt="" onerror="this.onerror=null;this.src='/public/images/logo.svg'">
+  <% }) } else { %>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#2A0A0A,#7A1F1F)"></div>
+  <% } %>
+  <div class="m-hero-overlay"></div>
+  <div class="m-hero-content">
+    <div class="m-hero-eyebrow" data-ar="<%= settings.heroEyebrow||'EL BANNA CASUAL WEAR' %>" data-en="<%= settings.heroEyebrowEn||settings.heroEyebrow||'EL BANNA CASUAL WEAR' %>"><%= settings.heroEyebrow||'EL BANNA CASUAL WEAR' %></div>
+    <h1 data-ar="<%= settings.heroTitle||'Nilotic Modernism' %>" data-en="<%= settings.heroTitleEn||settings.heroTitle||'Nilotic Modernism' %>"><%= settings.heroTitle||'Nilotic Modernism' %></h1>
+    <p data-ar="<%= settings.heroSubtitle||'' %>" data-en="<%= settings.heroSubtitleEn||settings.heroSubtitle||'' %>"><%= settings.heroSubtitle||'نص تجريبي يوضح وصف البراند هنا — استبدله بالنص النهائي لاحقًا.' %></p>
+    <a class="m-hero-btn" href="/products"><span data-i18n="shopNow">تسوق الآن</span> →</a>
+  </div>
+  <% if(heroImgs.length>1){ %>
+    <button class="m-hero-arrow m-hero-prev" id="heroPrev">‹</button>
+    <button class="m-hero-arrow m-hero-next" id="heroNext">›</button>
+    <div class="m-hero-dots"><% heroImgs.forEach((_,i)=>{ %><span class="<%= i===0?'active':'' %>" data-dot="<%= i %>"></span><% }) %></div>
+  <% } %>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="m-trust">
+  <div class="m-trust-item"><span>🌿</span><span>قطن الجيزة الأصيل</span></div>
+  <div class="m-trust-item"><span>🚚</span> <span data-i18n="deliveryLine">توصيل خلال 2 – 4 أيام</span></div>
+  <div class="m-trust-item"><span>📍</span><span>مول الصفوة، الإسكندرية</span></div>
+  <div class="m-trust-item"><span>🔒</span><span>جودة مضمونة 100%</span></div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<% const featured = products.filter(p=>p.featured||p.bestSeller).slice(0,6); const toShow = featured.length ? featured : products.slice(0,6); %>
+<% if(toShow.length){ %>
+<div class="m-section-title">
+  <div class="m-section-eyebrow">تشكيلتنا المميزة</div>
+  <h2 data-i18n="homeTitle">أجدد وأرقى تشكيلة ملابس<br>من EL BANNA</h2>
+  <p data-i18n="homeText">قطن الجيزة والكتان النيلي في تصاميم عصرية تجمع الأصالة والأناقة.</p>
+</div>
+<div style="max-width:1400px;margin:0 auto;padding:0 3% 40px">
+  <div class="m-grid">
+    <% toShow.forEach(p=>{ %><%- include('partials/card',{p}) %><% }) %>
+  </div>
+  <div style="text-align:center;margin-top:28px">
+    <a href="/products" class="m-btn-green" data-i18n="shopNow">عرض كل المنتجات →</a>
+  </div>
+</div>
+<% } %>
+
+<!-- CATEGORY BANNERS -->
+<% const cats = [...new Set(products.map(p=>p.category).filter(Boolean))]; %>
+<% const catEnMap = {}; products.forEach(p=>{ if(p.category&&p.categoryEn) catEnMap[p.category]=p.categoryEn; }); %>
+<% const visibleCats = (settings.categoryOptions&&settings.categoryOptions.length ? settings.categoryOptions : cats).slice(0,4); %>
+<% if(visibleCats.length){ %>
+<div class="m-section-title">
+  <div class="m-section-eyebrow">الفئات</div>
+  <h2 data-i18n="categoriesTitle">اختار تشكيلتك المفضلة</h2>
+</div>
+<div class="m-cat-banners">
+  <% visibleCats.forEach((catName,i)=>{ const catEn = catEnMap[catName]||(settings.categoryOptionsEn&&settings.categoryOptionsEn[i])||toCatEn(catName); const catProd = products.find(p=>p.category===catName); const catImg = (catProd&&catProd.images&&catProd.images[0])||''; %>
+  <a class="m-cat-banner" href="/products?category=<%= encodeURIComponent(catName) %>">
+    <% if(catImg){ %><img src="<%= catImg %>" alt="<%= catName %>" onerror="this.onerror=null;this.src='/public/images/logo.svg'"><% } else { %><div style="width:100%;height:100%;background:linear-gradient(135deg,#7A1F1F,#2A0A0A)"></div><% } %>
+    <div class="m-cat-banner-overlay"></div>
+    <div class="m-cat-banner-label">
+      <h3 data-ar="<%= catName %>" data-en="<%= catEn %>"><%= catName %></h3>
+      <b data-i18n="shopMore">تسوق المزيد ←</b>
+    </div>
+  </a>
+  <% }) %>
+</div>
+<% } %>
+
+<!-- NEW ARRIVALS -->
+<% const newProds = products.filter(p=>p.newArrival); %>
+<% if(newProds.length){ %>
+<div class="m-section-title" id="new">
+  <div class="m-section-eyebrow" data-i18n="newArrivals">وصل حديثًا</div>
+  <h2 data-i18n="newText">أحدث التشكيلات وصلت دلوقتي</h2>
+</div>
+<div style="max-width:1400px;margin:0 auto;padding:0 3% 40px">
+  <div class="m-grid">
+    <% newProds.forEach(p=>{ %><%- include('partials/card',{p}) %><% }) %>
+  </div>
+</div>
+<% } %>
+
+<!-- SHOWROOM / CONTACT -->
+<div class="m-showroom">
+  <div class="m-showroom-img">
+    <div class="m-showroom-img-ph">Showroom Photo</div>
+  </div>
+  <div class="m-showroom-body" id="contact">
+    <div class="m-section-eyebrow">معرضنا</div>
+    <div class="m-hours-pill"><span class="m-hours-dot"></span> نص ساعات عمل تجريبي</div>
+    <h2>عنوان تجريبي للقسم هنا</h2>
+    <p>نص تجريبي يوضح مكان الوصف هنا — استبدله بالنص النهائي لاحقًا من لوحة التحكم.</p>
+    <div class="m-contact-rows">
+      <div class="m-contact-row"><span class="m-contact-icon">📍</span><span>نص عنوان تجريبي هنا</span></div>
+      <div class="m-contact-row"><span class="m-contact-icon">🕐</span><span>نص ساعات عمل تجريبي</span></div>
+      <div class="m-contact-row"><span class="m-contact-icon">📞</span><span><a href="tel:034849620">رقم تجريبي</a></span></div>
+      <div class="m-contact-row"><span class="m-contact-icon">📘</span><a href="https://www.facebook.com/elbannawear/" target="_blank">facebook.com/elbannawear</a></div>
+      <div class="m-contact-row"><span class="m-contact-icon">🗺️</span><a href="https://goo.gl/maps/7JmcnosW3Py" target="_blank">افتح في Google Maps</a></div>
+    </div>
+    <div class="m-showroom-btns">
+      <a href="https://goo.gl/maps/7JmcnosW3Py" target="_blank" class="m-btn-primary">🗺️ الاتجاهات</a>
+      <a href="https://www.facebook.com/elbannawear/" target="_blank" class="m-btn-ghost">📘 Facebook</a>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="m-section-title" style="margin-bottom:28px">
+  <div class="m-section-eyebrow">آراء العملاء</div>
+  <h2 data-i18n="reviewsTitle">ماذا يقول عملاؤنا</h2>
+</div>
+<div class="m-testimonials">
+  <div class="m-test-grid">
+    <div class="m-test-card">
+      <div class="m-test-stars">★★★★★</div>
+      <p class="m-test-text" data-i18n="review1">"الخامة ناعمة والمقاس مضبوط — أحسن من اللي توقعته."</p>
+      <div class="m-test-author" data-i18n="reviewName1">أحمد م. — قميص كتان</div>
+    </div>
+    <div class="m-test-card">
+      <div class="m-test-stars">★★★★★</div>
+      <p class="m-test-text" data-i18n="review2">"الطلب وصل سريع والتغليف محترم. هطلب تاني."</p>
+      <div class="m-test-author" data-i18n="reviewName2">شريف ك. — بنطلون</div>
+    </div>
+    <div class="m-test-card">
+      <div class="m-test-stars">★★★★★</div>
+      <p class="m-test-text" data-i18n="review3">"الشكل أحسن من الصور والخامة ممتازة."</p>
+      <div class="m-test-author" data-i18n="reviewName3">كريم س. — كنزة</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="m-cta">
+  <h2>ارتقِ بأسلوبك</h2>
+  <p>تشكيلات خالدة من أجود الخامات المصرية. اكتشف Nilotic Modernism اليوم.</p>
+  <div class="m-cta-btns">
+    <a href="https://goo.gl/maps/7JmcnosW3Py" target="_blank" class="m-btn-green">زيارة المعرض</a>
+    <a href="/products" class="m-btn-outline-green">تصفح المنتجات</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

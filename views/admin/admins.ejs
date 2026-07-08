@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %> — EL BANNA Admin</title><link rel="icon" href="/public/images/logo.svg"><link rel="stylesheet" href="/public/css/admin.css?v=20260630"></head>
+<body>
+<div class="a-layout">
+  <%- include('_side', {activePage:'admins'}) %>
+  <div class="a-main">
+    <div class="a-topbar"><h2>👥 المستخدمين والصلاحيات</h2><span class="a-badge">EL BANNA ADMIN</span></div>
+    <div class="a-content">
+      <% if(error){ %><div class="a-error-box"><%= error %></div><% } %>
+      <div class="a-card" style="margin-bottom:20px">
+        <div class="a-card-head"><h3>إضافة مستخدم جديد</h3></div>
+        <form method="post" action="/el-banna-dashboard/admins" style="display:grid;grid-template-columns:1fr 1fr 160px 120px auto;gap:12px;padding:20px;align-items:end">
+          <label class="a-label">Username *<input class="a-input" name="username" required placeholder="admin2"></label>
+          <label class="a-label">Password *<input class="a-input" name="password" required placeholder="••••••••"></label>
+          <label class="a-label">Role<select class="a-select" name="role"><% ROLES.forEach(r=>{ %><option value="<%= r %>"><%= ROLE_LABELS[r] %></option><% }) %></select></label>
+          <label class="a-label" style="justify-content:flex-end;padding-bottom:10px"><label style="display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px"><input type="checkbox" name="active" checked> Active</label></label>
+          <div style="padding-top:22px"><button type="submit" class="a-btn a-btn-g">+ إضافة</button></div>
+        </form>
+      </div>
+      <div class="a-card">
+        <div class="a-card-head"><h3>المستخدمين الحاليين</h3></div>
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead><tr><th>Username</th><th>Role</th><th>Active</th><th>تعديل</th></tr></thead>
+            <tbody>
+              <% admins.forEach(a=>{ %><tr><form method="post" action="/el-banna-dashboard/admins/<%= a._id %>">
+                <td><strong><%= a.username %></strong></td>
+                <td><select class="a-status-select" name="role"><% ROLES.forEach(r=>{ %><option value="<%= r %>" <%= a.role===r?'selected':'' %>><%= ROLE_LABELS[r] %></option><% }) %></select></td>
+                <td><input type="checkbox" name="active" <%= a.active!==false?'checked':'' %>></td>
+                <td><div class="a-actions"><input class="a-input" name="password" placeholder="باسورد جديد (اختياري)" style="width:160px"><button type="submit" class="a-btn a-btn-gray a-btn-sm">حفظ</button></div></td>
+              </form></tr><% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

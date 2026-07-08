@@ -1,0 +1,136 @@
+<%- include('partials/header') %>
+<%
+  const imgs = (product.images&&product.images.length) ? product.images : ['/public/images/logo.svg'];
+  const sizeOptions = [...new Set((product.sizes||[]).map(s=>String(s||'').trim()).filter(Boolean))];
+  const colorMap = new Map();
+  (product.colors||[]).forEach((c,i)=>{ const col=String(c||'').trim(); const colEn=String((product.colorsEn||[])[i]||col).trim(); if(col) colorMap.set(col,{color:col,colorEn:colEn,image:''}); });
+  (product.colorImages||[]).forEach(item=>{ const col=String(item.color||'').trim(); const colEn=String(item.colorEn||col).trim(); if(col) colorMap.set(col,{color:col,colorEn:colEn,image:item.image||''}); });
+  const colorOptions = Array.from(colorMap.values());
+  const discountPct = (product.oldPrice&&product.price&&product.oldPrice>product.price) ? Math.round((1-product.price/product.oldPrice)*100) : 0;
+  const autoOffer = product.offerBuyQty&&product.offerDiscountPercent ? ('اشتري '+product.offerBuyQty+' وخد خصم '+product.offerDiscountPercent+'%') : '';
+  const autoOfferEn = product.offerBuyQty&&product.offerDiscountPercent ? ('Buy '+product.offerBuyQty+' get '+product.offerDiscountPercent+'% off') : '';
+%>
+
+<nav class="m-breadcrumb">
+  <a href="/" data-i18n="home">الرئيسية</a><span class="m-bc-sep">›</span>
+  <a href="/products" data-i18n="products">المنتجات</a>
+  <% if(product.category){ %><span class="m-bc-sep">›</span><a href="/products?category=<%= encodeURIComponent(product.category) %>" data-ar="<%= product.category %>" data-en="<%= product.categoryEn||product.category %>"><%= product.category %></a><% } %>
+  <span class="m-bc-sep">›</span>
+  <span class="m-bc-cur" data-ar="<%= product.name %>" data-en="<%= product.nameEn||product.name %>"><%= product.name %></span>
+</nav>
+
+<div class="m-product-wrap">
+
+  <!-- GALLERY -->
+  <div class="m-gallery">
+    <div class="m-main-img-wrap" data-images='<%- JSON.stringify(imgs) %>'>
+      <img id="mMainImg" src="<%= imgs[0] %>" alt="<%= product.name %>" onerror="this.onerror=null;this.src='/public/images/logo.svg'">
+      <% if(discountPct>0){ %><div class="m-card-badge sale" style="position:absolute;top:14px;right:14px;z-index:3">-<%= discountPct %>%</div><% } %>
+      <% if(product.newArrival){ %><div class="m-card-badge new" style="position:absolute;top:<%= discountPct>0?'50px':'14px' %>;right:14px;z-index:3" data-i18n="new">جديد</div><% } %>
+      <div class="m-gallery-arrows">
+        <button class="m-gallery-arrow" onclick="movePhoto(1)">‹</button>
+        <button class="m-gallery-arrow" onclick="movePhoto(-1)">›</button>
+      </div>
+    </div>
+    <div class="m-thumbs" id="mThumbs">
+      <% imgs.forEach((img,i)=>{ %>
+        <img class="<%= i===0?'active':'' %>" src="<%= img %>" data-img="<%= img %>" onclick="setPhoto(<%= i %>)" onerror="this.onerror=null;this.src='/public/images/logo.svg'" alt="">
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- DETAIL -->
+  <div class="m-detail">
+    <div class="m-detail-tags">
+      <% if(product.category){ %><span class="m-tag" data-ar="<%= product.category %>" data-en="<%= product.categoryEn||product.category %>"><%= product.category %></span><% } %>
+      <% if(product.newArrival){ %><span class="m-tag m-tag-new" data-i18n="new">✦ جديد</span><% } %>
+      <% if(product.offer){ %><span class="m-tag m-tag-offer" data-ar="<%= product.offerText||autoOffer||'عرض' %>" data-en="<%= product.offerTextEn||autoOfferEn||'Offer' %>">🔥 <%= product.offerText||autoOffer||'عرض' %></span><% } %>
+    </div>
+
+    <div class="m-detail-name" data-ar="<%= product.name %>" data-en="<%= product.nameEn||product.name %>"><%= product.name %></div>
+
+    <div class="m-price-block">
+      <span class="m-price-now money" data-price="<%= product.price %>"><%= formatPrice(product.price) %></span>
+      <% if(product.oldPrice){ %><span class="m-price-was money" data-price="<%= product.oldPrice %>"><%= formatPrice(product.oldPrice) %></span><% if(discountPct>0){ %><span class="m-save-pill">وفّر <%= discountPct %>%</span><% } %><% } %>
+    </div>
+
+    <% if(product.offerText||autoOffer){ %><div class="m-offer-strip">🔥 <span data-ar="<%= product.offerText||autoOffer %>" data-en="<%= product.offerTextEn||autoOfferEn||product.offerText||autoOffer %>"><%= product.offerText||autoOffer %></span></div><% } %>
+    <% if(product.description){ %><div class="m-desc" data-ar="<%= product.description %>" data-en="<%= product.descriptionEn||product.description %>"><%= product.description %></div><% } %>
+
+    <form class="buy-box" method="post" action="/cart/add/<%= product._id %>">
+      <input type="hidden" id="selectedImage" name="image" value="<%= imgs[0] %>">
+
+      <% if(sizeOptions.length){ %>
+      <div class="m-option-group">
+        <span class="m-option-label" data-i18n="size">المقاس</span>
+        <div class="m-choice-row">
+          <% sizeOptions.forEach((s,i)=>{ %>
+          <label class="m-choice-pill"><input type="radio" name="size" value="<%= s %>" <%= i===0?'required':'' %>><span><%= s %></span></label>
+          <% }) %>
+        </div>
+      </div>
+      <% } else { %><input type="hidden" name="size" value=""><% } %>
+
+      <% if(colorOptions.length){ %>
+      <div class="m-option-group">
+        <span class="m-option-label" data-i18n="color">اللون</span>
+        <div class="m-choice-row">
+          <% colorOptions.forEach((item,i)=>{ %>
+          <label class="m-choice-pill <%= item.image?'m-color-pill':'' %>"><input type="radio" name="color" value="<%= item.color %>" data-color-en="<%= item.colorEn||item.color %>" data-image="<%= item.image||'' %>" <%= i===0?'required':'' %>>
+          <% if(item.image){ %><img src="<%= item.image %>" alt="<%= item.color %>" onerror="this.src='/public/images/logo.svg'"><% } %>
+          <span data-ar="<%= item.color %>" data-en="<%= item.colorEn||item.color %>"><%= item.color %></span></label>
+          <% }) %>
+        </div>
+      </div>
+      <% } else { %><input type="hidden" name="color" value=""><% } %>
+
+      <div class="m-option-group">
+        <span class="m-option-label" data-i18n="quantity">الكمية</span>
+        <div class="m-qty-row">
+          <button type="button" class="m-qty-btn" onclick="adjQty(-1)">−</button>
+          <input type="number" name="quantity" id="mQtyInput" value="1" min="1" class="m-qty-input" required>
+          <button type="button" class="m-qty-btn" onclick="adjQty(1)">+</button>
+        </div>
+      </div>
+
+      <button type="submit" class="m-add-btn" data-i18n="addToCart">🛒 أضف للسلة</button>
+    </form>
+
+    <button class="m-fav-detail-btn" id="mFavDetailBtn"
+      data-fav-id="<%= product._id %>"
+      data-fav-name="<%= (product.name||'').replace(/"/g,'&quot;') %>"
+      data-fav-name-en="<%= (product.nameEn||product.name||'').replace(/"/g,'&quot;') %>"
+      data-fav-price="<%= product.price %>"
+      data-fav-old-price="<%= product.oldPrice||'' %>"
+      data-fav-image="<%= imgs[0] %>"
+      data-fav-url="/product/<%= product._id %>"
+      onclick="toggleFav(this)" type="button">
+      <span id="mFavHeart">♡</span> <span id="mFavLabel">أضف للمفضلة</span>
+    </button>
+
+    <div class="m-sec-row">
+      <a class="m-sec-btn" href="/products" data-i18n="continueShopping">← كمّل التسوق</a>
+      <a class="m-sec-btn" href="/cart" data-i18n="openCart">🛒 السلة</a>
+    </div>
+
+    <div class="m-delivery-bar">🚚 <span data-i18n="deliveryLine">التوصيل خلال <b>2 – 4 أيام عمل</b></span></div>
+
+    <div class="m-trust-row">
+      <div class="m-trust-cell"><span>🔒</span><span>دفع آمن</span></div>
+      <div class="m-trust-cell"><span>↩️</span><span>استبدال سهل</span></div>
+      <div class="m-trust-cell"><span>✅</span><span>جودة مضمونة</span></div>
+      <div class="m-trust-cell"><span>📞</span><span>دعم يومي</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let photoIdx=0;
+function photoList(){ try{return JSON.parse(document.querySelector('.m-main-img-wrap').dataset.images||'[]')}catch(e){return[]} }
+function setPhoto(i){ const imgs=photoList(); if(!imgs.length)return; photoIdx=((i%imgs.length)+imgs.length)%imgs.length; document.getElementById('mMainImg').src=imgs[photoIdx]; document.getElementById('selectedImage').value=imgs[photoIdx]; document.querySelectorAll('#mThumbs img').forEach((t,j)=>t.classList.toggle('active',j===photoIdx)); }
+function movePhoto(d){ setPhoto(photoIdx+d); }
+function adjQty(d){ const i=document.getElementById('mQtyInput'); i.value=Math.max(1,parseInt(i.value||1)+d); }
+document.querySelectorAll('input[name="color"][data-image]').forEach(inp=>{ inp.addEventListener('change',()=>{ if(inp.checked&&inp.dataset.image){ document.getElementById('mMainImg').src=inp.dataset.image; document.getElementById('selectedImage').value=inp.dataset.image; } }); });
+</script>
+
+<%- include('partials/footer') %>

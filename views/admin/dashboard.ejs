@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %> — EL BANNA Admin</title>
+<link rel="icon" href="/public/images/logo.svg">
+<link rel="stylesheet" href="/public/css/admin.css?v=20260630">
+</head>
+<body>
+<div class="a-layout">
+  <%- include('_side', {activePage:'dashboard'}) %>
+  <div class="a-main">
+    <div class="a-topbar">
+      <h2>📦 المنتجات</h2>
+      <div class="a-topbar-right">
+        <span class="a-badge">EL BANNA ADMIN</span>
+        <a href="/el-banna-dashboard/products/new" class="a-btn a-btn-g a-btn-sm">+ إضافة منتج</a>
+      </div>
+    </div>
+    <div class="a-content">
+      <div class="a-stats">
+        <div class="a-stat"><label>كل المنتجات</label><b><%= products.length %></b><span>في المتجر</span></div>
+        <div class="a-stat blue"><label>ظاهر</label><b><%= products.filter(p=>p.active).length %></b><span>منتج ظاهر</span></div>
+        <div class="a-stat orange"><label>عروض</label><b><%= products.filter(p=>p.offer).length %></b><span>منتج عليه عرض</span></div>
+        <div class="a-stat"><label>وصل حديثًا</label><b><%= products.filter(p=>p.newArrival).length %></b><span>New Arrivals</span></div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-head">
+          <h3>كل المنتجات (<%= products.length %>)</h3>
+          <a href="/el-banna-dashboard/products/new" class="a-btn a-btn-g a-btn-sm">+ منتج جديد</a>
+        </div>
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead>
+              <tr>
+                <th>الصورة</th><th>الاسم</th><th>الفئة</th>
+                <th>السعر</th><th>الحالة</th><th>تحكم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if(!products.length){ %>
+              <tr><td colspan="6" class="a-empty-row">لا توجد منتجات — <a href="/el-banna-dashboard/products/new">أضف أول منتج →</a></td></tr>
+              <% } else { products.forEach(p=>{ const img=(p.images&&p.images.length)?p.images[0]:'/public/images/logo.svg'; %>
+              <tr>
+                <td><img class="a-table-thumb" src="<%= img %>" alt="" onerror="this.onerror=null;this.src='/public/images/logo.svg'"></td>
+                <td>
+                  <strong><%= p.name %></strong>
+                  <% if(p.nameEn){ %><br><span style="font-size:11px;color:var(--muted)"><%= p.nameEn %></span><% } %>
+                </td>
+                <td><%= p.category %></td>
+                <td style="font-weight:800;color:var(--g700)"><%= formatPrice(p.price) %></td>
+                <td><span class="a-status-pill <%= p.active?'on':'off' %>"><%= p.active?'ظاهر':'مخفي' %></span></td>
+                <td>
+                  <div class="a-actions">
+                    <a href="/el-banna-dashboard/products/<%= p._id %>/edit" class="a-btn a-btn-gray a-btn-sm">تعديل</a>
+                    <form class="a-inline" method="post" action="/el-banna-dashboard/products/<%= p._id %>?_method=DELETE" onsubmit="return confirm('حذف المنتج نهائياً؟')">
+                      <button type="submit" class="a-btn a-btn-red a-btn-sm">حذف</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              <% }) } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
