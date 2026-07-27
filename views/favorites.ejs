@@ -2,7 +2,7 @@
 <div class="m-favs-page">
   <div style="text-align:center;margin-bottom:36px">
     <div class="m-section-eyebrow">المفضلة</div>
-    <h1 style="font-family:Georgia,serif;font-size:30px;color:var(--charcoal);margin-top:10px" id="favTitle">❤️ المفضلة</h1>
+    <h1 style="font-family:var(--font-display);font-size:30px;color:var(--charcoal);margin-top:10px" id="favTitle">❤️ المفضلة</h1>
   </div>
   <div class="m-favs-grid" id="mFavsGrid"></div>
   <div id="mFavsEmpty" class="m-favs-empty" style="display:none">
@@ -26,7 +26,7 @@
     grid.innerHTML=favs.map(f=>{
       var name=lang==='en'&&f.nameEn?f.nameEn:f.name||'';
       var price=lang==='en'?Number(f.price||0).toLocaleString('en-US')+' EGP':Number(f.price||0).toLocaleString('ar-EG')+' جنيه';
-      return `<div class="m-fav-card"><a href="${f.url}"><img src="${f.image}" onerror="this.src='/public/images/logo.svg'" alt=""></a><div class="m-fav-card-body"><div class="m-fav-card-name">${name}</div><div class="m-fav-card-price">${price}</div><div class="m-fav-card-actions"><a href="${f.url}" class="m-fav-buy">${lang==='en'?'Buy Now →':'اشتري دلوقتي ←'}</a><button class="m-fav-remove" onclick="removeFav('${f.id.replace(/'/g,"\\'")}')">✕</button></div></div></div>`;
+      return `<div class="m-fav-card"><a href="${f.url}"><img src="${f.image}" onerror="this.src='/public/images/logo.svg'" alt=""></a><div class="m-fav-card-body"><div class="m-fav-card-name">${name}</div><div class="m-fav-card-price">${price}</div><div class="m-fav-card-actions"><a href="${f.url}" class="m-fav-buy">${lang==='en'?'View Product →':'عرض المنتج ←'}</a><button class="m-fav-remove" onclick="removeFav('${f.id.replace(/'/g,"\\'")}')">✕</button></div></div></div>`;
     }).join('');
   }
   render();

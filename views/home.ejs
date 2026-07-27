@@ -27,17 +27,17 @@
 
 <!-- TRUST STRIP -->
 <div class="m-trust">
-  <div class="m-trust-item"><span>🌿</span><span>قطن الجيزة الأصيل</span></div>
+  <div class="m-trust-item"><span>🌿</span><span data-ar="قطن الجيزة الأصيل" data-en="Authentic Giza Cotton">قطن الجيزة الأصيل</span></div>
   <div class="m-trust-item"><span>🚚</span> <span data-i18n="deliveryLine">توصيل خلال 2 – 4 أيام</span></div>
-  <div class="m-trust-item"><span>📍</span><span>مول الصفوة، الإسكندرية</span></div>
-  <div class="m-trust-item"><span>🔒</span><span>جودة مضمونة 100%</span></div>
+  <div class="m-trust-item"><span>📍</span><span data-ar="مول الصفوة، الإسكندرية" data-en="Safwa Mall, Alexandria">مول الصفوة، الإسكندرية</span></div>
+  <div class="m-trust-item"><span>🔒</span><span data-ar="جودة مضمونة 100%" data-en="100% Guaranteed Quality">جودة مضمونة 100%</span></div>
 </div>
 
 <!-- FEATURED PRODUCTS -->
 <% const featured = products.filter(p=>p.featured||p.bestSeller).slice(0,6); const toShow = featured.length ? featured : products.slice(0,6); %>
 <% if(toShow.length){ %>
 <div class="m-section-title">
-  <div class="m-section-eyebrow">تشكيلتنا المميزة</div>
+  <div class="m-section-eyebrow" data-ar="تشكيلتنا المميزة" data-en="Featured Collection">تشكيلتنا المميزة</div>
   <h2 data-i18n="homeTitle">أجدد وأرقى تشكيلة ملابس<br>من EL BANNA</h2>
   <p data-i18n="homeText">قطن الجيزة والكتان النيلي في تصاميم عصرية تجمع الأصالة والأناقة.</p>
 </div>
@@ -57,7 +57,7 @@
 <% const visibleCats = (settings.categoryOptions&&settings.categoryOptions.length ? settings.categoryOptions : cats).slice(0,4); %>
 <% if(visibleCats.length){ %>
 <div class="m-section-title">
-  <div class="m-section-eyebrow">الفئات</div>
+  <div class="m-section-eyebrow" data-ar="الفئات" data-en="Categories">الفئات</div>
   <h2 data-i18n="categoriesTitle">اختار تشكيلتك المفضلة</h2>
 </div>
 <div class="m-cat-banners">
@@ -90,31 +90,28 @@
 
 <!-- SHOWROOM / CONTACT -->
 <div class="m-showroom">
-  <div class="m-showroom-img">
-    <div class="m-showroom-img-ph">Showroom Photo</div>
-  </div>
   <div class="m-showroom-body" id="contact">
-    <div class="m-section-eyebrow">معرضنا</div>
-    <div class="m-hours-pill"><span class="m-hours-dot"></span> نص ساعات عمل تجريبي</div>
-    <h2>عنوان تجريبي للقسم هنا</h2>
-    <p>نص تجريبي يوضح مكان الوصف هنا — استبدله بالنص النهائي لاحقًا من لوحة التحكم.</p>
+    <div class="m-section-eyebrow" data-ar="معرضنا" data-en="Our Showroom">معرضنا</div>
+    <div class="m-hours-pill"><span class="m-hours-dot"></span> <span data-ar="<%= info.hours %>" data-en="<%= info.hoursEn %>"><%= info.hours %></span></div>
+    <h2 data-ar="زوروا معرض EL BANNA" data-en="Visit the EL BANNA Showroom">زوروا معرض EL BANNA</h2>
+    <p data-ar="تشكيلتنا الكاملة في انتظارك — تعالَ تجرّب الخامات على الطبيعة." data-en="Our full collection is waiting — come feel the fabrics in person.">تشكيلتنا الكاملة في انتظارك — تعالَ تجرّب الخامات على الطبيعة.</p>
     <div class="m-contact-rows">
-      <div class="m-contact-row"><span class="m-contact-icon">📍</span><span>نص عنوان تجريبي هنا</span></div>
-      <div class="m-contact-row"><span class="m-contact-icon">🕐</span><span>نص ساعات عمل تجريبي</span></div>
-      <div class="m-contact-row"><span class="m-contact-icon">📞</span><span><a href="tel:034849620">رقم تجريبي</a></span></div>
-      <div class="m-contact-row"><span class="m-contact-icon">📘</span><a href="https://www.facebook.com/elbannawear/" target="_blank">facebook.com/elbannawear</a></div>
-      <div class="m-contact-row"><span class="m-contact-icon">🗺️</span><a href="https://goo.gl/maps/7JmcnosW3Py" target="_blank">افتح في Google Maps</a></div>
+      <div class="m-contact-row"><span class="m-contact-icon">📍</span><span data-ar="<%= info.address %>" data-en="<%= info.addressEn %>"><%= info.address %></span></div>
+      <div class="m-contact-row"><span class="m-contact-icon">🕐</span><span data-ar="<%= info.hours %>" data-en="<%= info.hoursEn %>"><%= info.hours %></span></div>
+      <div class="m-contact-row"><span class="m-contact-icon">📞</span><a href="tel:<%= info.phone2 %>" dir="ltr"><%= info.phone2 %></a></div>
+      <div class="m-contact-row"><span class="m-contact-icon">📘</span><a href="<%= info.facebook %>" target="_blank">facebook.com/elbannawear</a></div>
+      <div class="m-contact-row"><span class="m-contact-icon">🗺️</span><a href="<%= info.maps %>" target="_blank" data-ar="افتح في Google Maps" data-en="Open in Google Maps">افتح في Google Maps</a></div>
     </div>
     <div class="m-showroom-btns">
-      <a href="https://goo.gl/maps/7JmcnosW3Py" target="_blank" class="m-btn-primary">🗺️ الاتجاهات</a>
-      <a href="https://www.facebook.com/elbannawear/" target="_blank" class="m-btn-ghost">📘 Facebook</a>
+      <a href="<%= info.maps %>" target="_blank" class="m-btn-primary" data-ar="🗺️ الاتجاهات" data-en="🗺️ Directions">🗺️ الاتجاهات</a>
+      <a href="<%= info.facebook %>" target="_blank" class="m-btn-ghost">📘 Facebook</a>
     </div>
   </div>
 </div>
 
 <!-- TESTIMONIALS -->
 <div class="m-section-title" style="margin-bottom:28px">
-  <div class="m-section-eyebrow">آراء العملاء</div>
+  <div class="m-section-eyebrow" data-ar="آراء العملاء" data-en="Customer Reviews">آراء العملاء</div>
   <h2 data-i18n="reviewsTitle">ماذا يقول عملاؤنا</h2>
 </div>
 <div class="m-testimonials">
@@ -139,11 +136,11 @@
 
 <!-- CTA -->
 <div class="m-cta">
-  <h2>ارتقِ بأسلوبك</h2>
-  <p>تشكيلات خالدة من أجود الخامات المصرية. اكتشف Nilotic Modernism اليوم.</p>
+  <h2 data-ar="ارتقِ بأسلوبك" data-en="Elevate Your Style">ارتقِ بأسلوبك</h2>
+  <p data-ar="تشكيلات خالدة من أجود الخامات المصرية. اكتشف Nilotic Modernism اليوم." data-en="Timeless pieces from the finest Egyptian fabrics. Discover Nilotic Modernism today.">تشكيلات خالدة من أجود الخامات المصرية. اكتشف Nilotic Modernism اليوم.</p>
   <div class="m-cta-btns">
-    <a href="https://goo.gl/maps/7JmcnosW3Py" target="_blank" class="m-btn-green">زيارة المعرض</a>
-    <a href="/products" class="m-btn-outline-green">تصفح المنتجات</a>
+    <a href="<%= info.maps %>" target="_blank" class="m-btn-green" data-ar="زيارة المعرض" data-en="Visit the Showroom">زيارة المعرض</a>
+    <a href="/products" class="m-btn-outline-green" data-ar="تصفح المنتجات" data-en="Browse Products">تصفح المنتجات</a>
   </div>
 </div>
 

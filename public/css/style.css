@@ -607,8 +607,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ── SHOWROOM / CONTACT ── */
 .m-showroom {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: block;
   background: var(--g900);
   color: #fff;
   margin: 0;
@@ -616,7 +615,7 @@ button { font-family: inherit; cursor: pointer; }
 .m-showroom-img { height: 480px; background: var(--g800); overflow: hidden; }
 .m-showroom-img img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
 .m-showroom-img-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 2px; color: rgba(255,255,255,.3); text-transform: uppercase; }
-.m-showroom-body { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; }
+.m-showroom-body { max-width: 680px; margin: 0 auto; padding: 72px 28px; display: flex; flex-direction: column; align-items: flex-start; }
 .m-showroom-body .m-section-eyebrow { background: none; color: var(--brass-soft); }
 .m-showroom-body .m-section-eyebrow::before, .m-showroom-body .m-section-eyebrow::after { background: var(--brass-soft); opacity: .5; }
 .m-showroom-body h2 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.25; margin-bottom: 16px; color: #fff; }
@@ -714,6 +713,7 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: var(--shadow-md);
   white-space: nowrap;
 }
+html[lang="en"] .m-whatsapp::before { content: 'Contact us'; }
 
 /* ── CART TOAST ── */
 .m-toast {
@@ -1022,4 +1022,47 @@ button { font-family: inherit; cursor: pointer; }
     transition-duration: .01ms !important;
   }
   .m-card:hover, .m-hero-btn:hover, .m-whatsapp:hover { transform: none; }
+}
+
+/* ── ENGLISH (LTR) MODE ── */
+html[lang="en"] body { direction: ltr; }
+html[lang="en"] .m-hero-content { text-align: left; }
+html[lang="en"] .m-detail, html[lang="en"] .m-showroom-body { text-align: left; }
+/* Let each heading/paragraph pick direction from its own text (mixed AR/EN catalogues) */
+.m-hero-content h1, .m-hero-content p, .m-hero-eyebrow,
+.m-showroom-body h2, .m-showroom-body p,
+.m-card-name, .m-detail-name, .m-cat-banner-label h3 {
+  unicode-bidi: plaintext;
+}
+
+/* ── MOBILE POLISH ── */
+@media (max-width: 900px) {
+  .m-showroom-body { padding: 48px 22px; }
+}
+@media (max-width: 600px) {
+  /* Trust strip: tidy 2×2 grid instead of a cramped wrap */
+  .m-trust { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; padding: 14px 16px; }
+  .m-trust-item { font-size: 11.5px; justify-content: center; text-align: center; gap: 6px; }
+  .m-trust-item span:first-child { font-size: 16px; }
+
+  /* Hero: readable subtitle, calmer eyebrow */
+  .m-hero-content p { font-size: 14px; }
+  .m-hero-eyebrow { font-size: 10px; padding: 5px 14px; margin-bottom: 14px; }
+
+  /* Tighter vertical rhythm */
+  .m-section-title { margin: 40px auto 24px; }
+  .m-cta { padding: 44px 18px; }
+
+  /* Showroom: centered, full-width actions */
+  .m-showroom-body { align-items: stretch; text-align: center; padding: 44px 20px; }
+  .m-showroom-body .m-section-eyebrow { align-self: center; }
+  .m-contact-row { justify-content: center; }
+  .m-showroom-btns { justify-content: center; }
+  .m-showroom-btns a { flex: 1; justify-content: center; }
+
+  /* Product detail: comfortable CTA + spacing */
+  .m-add-btn, .m-fav-detail-btn { padding: 16px; font-size: 15px; }
+  .m-detail { padding: 22px 18px; }
+  .m-breadcrumb { font-size: 11px; }
+  .m-cat-banner { aspect-ratio: 4/5; }
 }

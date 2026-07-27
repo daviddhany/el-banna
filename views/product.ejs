@@ -57,44 +57,40 @@
     <% if(product.offerText||autoOffer){ %><div class="m-offer-strip">🔥 <span data-ar="<%= product.offerText||autoOffer %>" data-en="<%= product.offerTextEn||autoOfferEn||product.offerText||autoOffer %>"><%= product.offerText||autoOffer %></span></div><% } %>
     <% if(product.description){ %><div class="m-desc" data-ar="<%= product.description %>" data-en="<%= product.descriptionEn||product.description %>"><%= product.description %></div><% } %>
 
-    <form class="buy-box" method="post" action="/cart/add/<%= product._id %>">
-      <input type="hidden" id="selectedImage" name="image" value="<%= imgs[0] %>">
+    <div class="buy-box">
+      <input type="hidden" id="selectedImage" value="<%= imgs[0] %>">
 
       <% if(sizeOptions.length){ %>
       <div class="m-option-group">
         <span class="m-option-label" data-i18n="size">المقاس</span>
         <div class="m-choice-row">
           <% sizeOptions.forEach((s,i)=>{ %>
-          <label class="m-choice-pill"><input type="radio" name="size" value="<%= s %>" <%= i===0?'required':'' %>><span><%= s %></span></label>
+          <label class="m-choice-pill"><input type="radio" name="size" value="<%= s %>"><span><%= s %></span></label>
           <% }) %>
         </div>
       </div>
-      <% } else { %><input type="hidden" name="size" value=""><% } %>
+      <% } %>
 
       <% if(colorOptions.length){ %>
       <div class="m-option-group">
         <span class="m-option-label" data-i18n="color">اللون</span>
         <div class="m-choice-row">
           <% colorOptions.forEach((item,i)=>{ %>
-          <label class="m-choice-pill <%= item.image?'m-color-pill':'' %>"><input type="radio" name="color" value="<%= item.color %>" data-color-en="<%= item.colorEn||item.color %>" data-image="<%= item.image||'' %>" <%= i===0?'required':'' %>>
+          <label class="m-choice-pill <%= item.image?'m-color-pill':'' %>"><input type="radio" name="color" value="<%= item.color %>" data-color-en="<%= item.colorEn||item.color %>" data-image="<%= item.image||'' %>">
           <% if(item.image){ %><img src="<%= item.image %>" alt="<%= item.color %>" onerror="this.src='/public/images/logo.svg'"><% } %>
           <span data-ar="<%= item.color %>" data-en="<%= item.colorEn||item.color %>"><%= item.color %></span></label>
           <% }) %>
         </div>
       </div>
-      <% } else { %><input type="hidden" name="color" value=""><% } %>
+      <% } %>
 
-      <div class="m-option-group">
-        <span class="m-option-label" data-i18n="quantity">الكمية</span>
-        <div class="m-qty-row">
-          <button type="button" class="m-qty-btn" onclick="adjQty(-1)">−</button>
-          <input type="number" name="quantity" id="mQtyInput" value="1" min="1" class="m-qty-input" required>
-          <button type="button" class="m-qty-btn" onclick="adjQty(1)">+</button>
-        </div>
-      </div>
-
-      <button type="submit" class="m-add-btn" data-i18n="addToCart">🛒 أضف للسلة</button>
-    </form>
+      <a href="#" class="m-add-btn" id="mOrderBtn" target="_blank" rel="noopener"
+         data-wa="<%= info.whatsapp %>"
+         data-name="<%= (product.name||'').replace(/"/g,'&quot;') %>"
+         data-name-en="<%= (product.nameEn||product.name||'').replace(/"/g,'&quot;') %>"
+         data-price="<%= product.price %>"
+         data-ar="💬 اطلب عبر واتساب" data-en="💬 Order on WhatsApp">💬 اطلب عبر واتساب</a>
+    </div>
 
     <button class="m-fav-detail-btn" id="mFavDetailBtn"
       data-fav-id="<%= product._id %>"
@@ -109,17 +105,16 @@
     </button>
 
     <div class="m-sec-row">
-      <a class="m-sec-btn" href="/products" data-i18n="continueShopping">← كمّل التسوق</a>
-      <a class="m-sec-btn" href="/cart" data-i18n="openCart">🛒 السلة</a>
+      <a class="m-sec-btn" href="/products" data-ar="← تصفّح باقي التشكيلة" data-en="← Browse the Collection">← تصفّح باقي التشكيلة</a>
     </div>
 
     <div class="m-delivery-bar">🚚 <span data-i18n="deliveryLine">التوصيل خلال <b>2 – 4 أيام عمل</b></span></div>
 
     <div class="m-trust-row">
-      <div class="m-trust-cell"><span>🔒</span><span>دفع آمن</span></div>
-      <div class="m-trust-cell"><span>↩️</span><span>استبدال سهل</span></div>
-      <div class="m-trust-cell"><span>✅</span><span>جودة مضمونة</span></div>
-      <div class="m-trust-cell"><span>📞</span><span>دعم يومي</span></div>
+      <div class="m-trust-cell"><span>🧵</span><span data-ar="خامة أصلية" data-en="Authentic Fabric">خامة أصلية</span></div>
+      <div class="m-trust-cell"><span>↩️</span><span data-ar="استبدال سهل" data-en="Easy Exchange">استبدال سهل</span></div>
+      <div class="m-trust-cell"><span>✅</span><span data-ar="جودة مضمونة" data-en="Guaranteed Quality">جودة مضمونة</span></div>
+      <div class="m-trust-cell"><span>📞</span><span data-ar="دعم يومي" data-en="Daily Support">دعم يومي</span></div>
     </div>
   </div>
 </div>
@@ -129,8 +124,37 @@ let photoIdx=0;
 function photoList(){ try{return JSON.parse(document.querySelector('.m-main-img-wrap').dataset.images||'[]')}catch(e){return[]} }
 function setPhoto(i){ const imgs=photoList(); if(!imgs.length)return; photoIdx=((i%imgs.length)+imgs.length)%imgs.length; document.getElementById('mMainImg').src=imgs[photoIdx]; document.getElementById('selectedImage').value=imgs[photoIdx]; document.querySelectorAll('#mThumbs img').forEach((t,j)=>t.classList.toggle('active',j===photoIdx)); }
 function movePhoto(d){ setPhoto(photoIdx+d); }
-function adjQty(d){ const i=document.getElementById('mQtyInput'); i.value=Math.max(1,parseInt(i.value||1)+d); }
 document.querySelectorAll('input[name="color"][data-image]').forEach(inp=>{ inp.addEventListener('change',()=>{ if(inp.checked&&inp.dataset.image){ document.getElementById('mMainImg').src=inp.dataset.image; document.getElementById('selectedImage').value=inp.dataset.image; } }); });
+
+/* Build a pre-filled WhatsApp order message */
+(function(){
+  const btn=document.getElementById('mOrderBtn'); if(!btn) return;
+  btn.addEventListener('click',function(e){
+    e.preventDefault();
+    const lang=(localStorage.getItem('elBannaLang')||'ar');
+    const wa=(btn.dataset.wa||'').replace(/\D/g,'');
+    const name=(lang==='en'?btn.dataset.nameEn:btn.dataset.name)||btn.dataset.name||'';
+    const size=document.querySelector('input[name="size"]:checked')?.value||'';
+    const ci=document.querySelector('input[name="color"]:checked');
+    const color=ci?((lang==='en'&&ci.dataset.colorEn)?ci.dataset.colorEn:ci.value):'';
+    const price=Number(btn.dataset.price||0);
+    let msg;
+    if(lang==='en'){
+      msg='Hello, I would like to order:\n• '+name;
+      if(size) msg+='\n• Size: '+size;
+      if(color) msg+='\n• Color: '+color;
+      if(price) msg+='\n• Price: '+price.toLocaleString('en-US')+' EGP';
+      msg+='\n'+location.href;
+    } else {
+      msg='السلام عليكم، حابب أطلب:\n• '+name;
+      if(size) msg+='\n• المقاس: '+size;
+      if(color) msg+='\n• اللون: '+color;
+      if(price) msg+='\n• السعر: '+price.toLocaleString('ar-EG')+' جنيه';
+      msg+='\n'+location.href;
+    }
+    window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank');
+  });
+})();
 </script>
 
 <%- include('partials/footer') %>

@@ -87,27 +87,11 @@ router.post('/cart/add/:id', async (req, res) => {
   res.redirect('back');
 });
 
-router.get('/cart', async (req, res) => {
-  const settings = await getSettings();
-  const items = cart(req);
-  const totals = cartTotals(items, settings.deliveryPrice);
-  res.render('cart', { items, totals, info, title: 'السلة' });
-});
+router.get('/cart', (req, res) => res.redirect('/products'));
 
-router.post('/cart/remove/:index', (req, res) => {
-  const items = cart(req);
-  const index = Number(req.params.index);
-  if (!Number.isNaN(index)) items.splice(index, 1);
-  res.redirect('/cart');
-});
+router.post('/cart/remove/:index', (req, res) => res.redirect('/products'));
 
-router.get('/checkout', async (req, res) => {
-  const settings = await getSettings();
-  const items = cart(req);
-  if (!items.length) return res.redirect('/cart');
-  const totals = cartTotals(items, settings.deliveryPrice);
-  res.render('checkout', { items, totals, info, title: 'إتمام الطلب', error: null });
-});
+router.get('/checkout', (req, res) => res.redirect('/products'));
 
 router.post('/checkout', async (req, res) => {
   const settings = await getSettings();
