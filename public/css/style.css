@@ -164,7 +164,7 @@ button { font-family: inherit; cursor: pointer; }
 .m-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(10,46,26,.75) 0%, rgba(10,46,26,.2) 60%, transparent 100%);
+  background: linear-gradient(90deg, rgba(42,10,10,.75) 0%, rgba(42,10,10,.2) 60%, transparent 100%);
   z-index: 2;
 }
 .m-hero-content {
@@ -514,7 +514,7 @@ button { font-family: inherit; cursor: pointer; }
 .m-card-quick {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  background: rgba(10,46,26,.9);
+  background: rgba(42,10,10,.9);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -575,7 +575,7 @@ button { font-family: inherit; cursor: pointer; }
 .m-cat-banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(10,46,26,.75) 0%, transparent 55%);
+  background: linear-gradient(0deg, rgba(42,10,10,.75) 0%, transparent 55%);
 }
 .m-cat-banner-label {
   position: absolute;
@@ -674,7 +674,7 @@ button { font-family: inherit; cursor: pointer; }
   z-index: 150;
   width: 54px; height: 54px;
   border-radius: 50%;
-  background: #25d366;
+  background: var(--g700);
   color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 24px;
