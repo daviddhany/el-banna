@@ -3,7 +3,7 @@
    ============================================================ */
 
 /* ── i18n ── */
-const EL BANNA_I18N = {
+const ELBANNA_I18N = {
   ar: {
     home:'الرئيسية', products:'المنتجات', newArrivals:'وصل حديثًا', contact:'تواصل معنا', cart:'السلة', search:'بحث', shopNow:'تسوق الآن',
     homeTitle:'أجدد وأرقى تشكيلة ملابس<br>من EL BANNA', homeText:'قطن الجيزة والكتان النيلي في تصاميم عصرية تجمع الأصالة والأناقة.',
@@ -56,7 +56,7 @@ const EL BANNA_I18N = {
   }
 };
 
-const EL BANNA_AUTO_EN = {
+const ELBANNA_AUTO_EN = {
   'رجالي':'Men','قمصان':'Shirts','قميص':'Shirt','كنزات':'Knitwear','كنزة':'Knitwear',
   'بناطيل':'Trousers','بنطلون':'Trousers','أساسيات':'Basics','جاكيتات':'Outerwear',
   'إكسسوارات':'Accessories','منتجات أخرى':'Other Products','جينز':'Jeans',
@@ -67,7 +67,7 @@ const EL BANNA_AUTO_EN = {
 };
 
 function hasAr(v){ return /[\u0600-\u06FF]/.test(String(v||'')); }
-function autoEn(v){ const r=String(v||'').trim(); return EL BANNA_AUTO_EN[r]||r; }
+function autoEn(v){ const r=String(v||'').trim(); return ELBANNA_AUTO_EN[r]||r; }
 function pickVal(ar,en,lang){ if(lang!=='en') return ar||en||''; const c=en||ar||''; return hasAr(c)?autoEn(c):c; }
 function fmtMoney(v,lang){ const n=Number(v||0); return lang==='en'?n.toLocaleString('en-US')+' EGP':n.toLocaleString('ar-EG')+' جنيه'; }
 
@@ -78,7 +78,7 @@ function applyLang(){
   const lang=getLang();
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='en'?'ltr':'rtl';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; const v=EL BANNA_I18N[lang][k]; if(v!==undefined) el.innerHTML=v; });
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; const v=ELBANNA_I18N[lang][k]; if(v!==undefined) el.innerHTML=v; });
   document.querySelectorAll('[data-ar][data-en]').forEach(el=>{ el.innerHTML=pickVal(el.dataset.ar,el.dataset.en,lang); });
   document.querySelectorAll('[data-placeholder-ar][data-placeholder-en]').forEach(el=>{ el.placeholder=lang==='en'?el.dataset.placeholderEn:el.dataset.placeholderAr; });
   document.querySelectorAll('[data-lang-link]').forEach(a=>a.classList.toggle('active',a.dataset.langLink===lang));
@@ -174,19 +174,19 @@ function showToast(msg){
   form.addEventListener('submit',async function(e){
     e.preventDefault();
     const btn=form.querySelector('button[type="submit"]'); const oldTxt=btn?.textContent;
-    if(btn){ btn.disabled=true; btn.textContent=EL BANNA_I18N[getLang()].adding; }
+    if(btn){ btn.disabled=true; btn.textContent=ELBANNA_I18N[getLang()].adding; }
     try{
       const fd=new FormData(form);
       const cc=form.querySelector('input[name="color"]:checked');
       if(cc&&cc.dataset.colorEn) fd.set('colorEn',cc.dataset.colorEn);
       const res=await fetch(form.action,{ method:'POST', body:new URLSearchParams(fd), headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'} });
       const data=await res.json();
-      showToast((getLang()==='en'?data.messageEn:data.messageAr)||data.message||(res.ok?EL BANNA_I18N[getLang()].added:EL BANNA_I18N[getLang()].chooseOptions));
+      showToast((getLang()==='en'?data.messageEn:data.messageAr)||data.message||(res.ok?ELBANNA_I18N[getLang()].added:ELBANNA_I18N[getLang()].chooseOptions));
       if(data&&typeof data.cartCount!=='undefined'){
         const cb=document.getElementById('mCartBtn');
         if(cb){ const sp=cb.querySelector('[data-count]'); if(sp){ sp.dataset.count=data.cartCount; sp.textContent=data.cartCount>0?data.cartCount:''; } }
       }
-    }catch(err){ showToast(EL BANNA_I18N[getLang()].errorTry); }
+    }catch(err){ showToast(ELBANNA_I18N[getLang()].errorTry); }
     finally{ if(btn){ btn.disabled=false; btn.textContent=oldTxt; } }
   });
 })();
