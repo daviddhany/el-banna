@@ -18,6 +18,7 @@ const SettingSchema = new mongoose.Schema({
   deliveryPrice: { type: Number, default: 50 },
   defaultSizes: { type: [String], default: ['S','M','L','XL','XXL','3XL'] },
   categoryOptions: { type: [String], default: ['قمصان','كنزات','بناطيل','أساسيات','جاكيتات','إكسسوارات'] },
-  categoryOptionsEn: { type: [String], default: ['Shirts','Knitwear','Trousers','Basics','Outerwear','Accessories'] }
+  categoryOptionsEn: { type: [String], default: ['Shirts','Knitwear','Trousers','Basics','Outerwear','Accessories'] },
+  home: { type: mongoose.Schema.Types.Mixed, default: {} }
 }, { timestamps: true });
 module.exports = mongoose.model('Setting', SettingSchema);
