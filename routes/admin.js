@@ -9,7 +9,6 @@ const Admin = require('../models/Admin');
 const Setting = require('../models/Setting');
 const Order = require('../models/Order');
 const { sendWhatsAppText, statusMessage } = require('../services/whatsapp');
-const HOME_TEXT = require('../config/homeText');
 
 const uploadDir = path.join(__dirname, '../public/uploads');
 const FALLBACK_SIZES = ['2','4','6','8','S','M','L','XL','XXL','3XL','4XL'];
@@ -311,7 +310,7 @@ router.delete('/categories', auth, requireRole('manager', 'admin'), async (req, 
 
 router.get('/settings', auth, requireRole('manager', 'admin'), async (req, res) => {
   const settings = await getSiteSettings();
-  res.render('admin/settings', { settings, homeSections: HOME_TEXT.sections, title: 'تخصيص الواجهة' });
+  res.render('admin/settings', { settings, title: 'تخصيص الواجهة' });
 });
 
 router.post('/settings', auth, requireRole('manager', 'admin'), upload.array('heroImageFiles', 8), async (req, res) => {
@@ -335,15 +334,6 @@ router.post('/settings', auth, requireRole('manager', 'admin'), upload.array('he
     heroImages = [...heroImages, ...newHeroImages];
     if (!heroImages.length) heroImages = ['/public/images/logo.png'];
 
-    // Collect all editable home-page texts (fields named home_<key>)
-    const home = {};
-    Object.keys(body).forEach(k => {
-      if (k.indexOf('home_') === 0) {
-        const val = body[k];
-        home[k.slice(5)] = typeof val === 'string' ? val.trim() : val;
-      }
-    });
-
     const payload = {
       heroEyebrow: body.heroEyebrow || '',
       heroEyebrowEn: body.heroEyebrowEn || body.heroEyebrow || '',
@@ -362,8 +352,7 @@ router.post('/settings', auth, requireRole('manager', 'admin'), upload.array('he
       categoryOptions: uniqueValues(body.categoryOptions).length ? uniqueValues(body.categoryOptions) : FALLBACK_CATEGORIES,
       categoryOptionsEn: uniqueValues(body.categoryOptionsEn).length ? uniqueValues(body.categoryOptionsEn) : FALLBACK_CATEGORIES_EN,
       heroImages,
-      heroImage: heroImages[0],
-      home
+      heroImage: heroImages[0]
     };
     await Setting.findOneAndUpdate({ key: 'site' }, payload, { upsert: true, new: true, setDefaultsOnInsert: true });
     res.redirect('/el-banna-dashboard/settings');

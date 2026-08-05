@@ -3,7 +3,6 @@ const Product = require('../models/Product');
 const Setting = require('../models/Setting');
 const Order = require('../models/Order');
 const { sendWhatsAppText, orderCreatedMessage, ownerNewOrderMessage } = require('../services/whatsapp');
-const HOME_TEXT = require('../config/homeText');
 
 const info = {
   phone: '034849620',
@@ -29,7 +28,7 @@ function cartTotals(items, deliveryPrice){
 router.get('/', async (req, res) => {
   const products = await Product.find({ active: true }).sort('-createdAt').lean();
   const settings = await getSettings();
-  res.render('home', { products, info, settings, homeDefaults: HOME_TEXT.defaults, title: 'EL BANNA — Nilotic Modernism' });
+  res.render('home', { products, info, settings, title: 'EL BANNA — Nilotic Modernism' });
 });
 
 router.get('/products', async (req, res) => {
