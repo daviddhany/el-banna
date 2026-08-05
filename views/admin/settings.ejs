@@ -26,7 +26,8 @@
         <label class="a-label a-form-full">Categories (English, comma separated)<textarea class="a-textarea" name="categoryOptionsEn" style="min-height:70px"><%= (settings.categoryOptionsEn&&settings.categoryOptionsEn.length?settings.categoryOptionsEn:['Shirts','Trousers']).join(', ') %></textarea><small style="color:var(--muted)">نفس الترتيب زي العربي</small></label>
         <div class="a-form-full" style="margin-top:14px;padding-top:16px;border-top:2px solid var(--border)">
           <h2 style="font-size:16px;color:var(--g700);margin:0 0 4px">📝 نصوص الصفحة الرئيسية</h2>
-          <p style="font-size:12px;color:var(--muted);margin:0">عدّل أي نص يظهر في الصفحة الرئيسية. اترك الخانة فاضية علشان يرجع للنص الافتراضي.</p>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 10px">عدّل أي نص يظهر في الصفحة الرئيسية. اترك الخانة فاضية علشان يرجع للنص الافتراضي.</p>
+          <a href="/?edit=1" target="_blank" class="a-btn a-btn-g" style="text-decoration:none;display:inline-block">🖊️ أو عدّل مباشرة على الموقع (معاينة)</a>
         </div>
         <% var HS = settings.home || {}; %>
         <% homeSections.forEach(function(sec){ %>

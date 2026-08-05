@@ -54,7 +54,14 @@ app.use(async (req, res, next) => {
   res.locals.admin = req.session.admin;
   res.locals.cartCount = Array.isArray(req.session.cart) ? req.session.cart.length : 0;
   res.locals.homeDefaults = HOME_TEXT.defaults;
-  res.locals.canEditContent = !!(req.session.admin && ['manager', 'admin', 'super_admin'].includes(req.session.admin.role));
+  var isContentAdmin = !!(req.session.admin && ['manager', 'admin', 'super_admin'].includes(req.session.admin.role));
+  res.locals.isContentAdmin = isContentAdmin;
+  // Editor lives ONLY on URLs that explicitly carry ?edit=1 (the preview link from the dashboard),
+  // for an authorized admin. It is never stored in the session, so normal browsing — even by an
+  // admin, even in another tab — always shows the clean public page that visitors see.
+  var editMode = isContentAdmin && (req.query.edit === '1' || req.query.edit === 'true');
+  res.locals.editMode = editMode;
+  res.locals.canEditContent = editMode;
   // Make site settings available to every page (footer reads edited text everywhere)
   if (!req.path.startsWith('/public')) {
     try {

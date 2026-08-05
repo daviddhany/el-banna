@@ -19,15 +19,14 @@
     <a href="<%= fv('showroomFacebook') %>" target="_blank">Facebook</a>
     <a href="<%= fv('showroomMaps') %>" target="_blank">Google Maps</a>
     <a href="tel:<%= fv('showroomPhone') %>" data-ar="اتصل بنا" data-en="Call us">اتصل بنا</a>
-    <a href="/el-banna-dashboard/login" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
   </div>
   <p style="margin-top:14px;font-size:11px;opacity:.5" data-edit="footerRights" data-ar="<%= fv('footerRights') %>" data-en="<%= fvEn('footerRights') %>"><%= fv('footerRights') %></p>
 </footer>
 
 <script src="/public/js/main.js?v=20260805"></script>
-<% if(typeof canEditContent!=='undefined' && canEditContent){ %>
+<% if(typeof editMode !== 'undefined' && editMode){ %>
 <script>window.__EDIT_DEFAULTS__ = <%- JSON.stringify(homeDefaults||{}) %>;</script>
-<script src="/public/js/edit.js?v=20260805"></script>
+<script src="/public/js/edit.js?v=20260805b"></script>
 <% } %>
 </body>
 </html>

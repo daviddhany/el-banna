@@ -1,8 +1,8 @@
 /* ============================================================
-   EL BANNA — In-page content editor (admins only)
-   Loaded only when the logged-in admin can edit content.
-   Lets the admin toggle edit mode, click any [data-edit] text
-   on the page, and edit its Arabic/English inline.
+   EL BANNA — In-page content editor (admin PREVIEW only)
+   Loaded only when an authorized admin opens a page with ?edit=1.
+   Never present on the live public page or normal admin browsing.
+   Click any [data-edit] text to edit its Arabic/English inline.
    ============================================================ */
 (function () {
   var DEFAULTS = window.__EDIT_DEFAULTS__ || {};
@@ -15,15 +15,19 @@
     return !!(DEFAULTS[key] && DEFAULTS[key].single);
   }
 
-  // Inject styles (self-contained — no external CSS needed)
   var css = document.createElement('style');
   css.textContent = [
-    '.eb-toggle{position:fixed;bottom:88px;left:20px;z-index:9998;background:#A97F45;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;gap:7px}',
-    '.eb-toggle:hover{background:#8f6a37}',
-    '.eb-edit [data-edit]{outline:2px dashed rgba(169,127,69,.7);outline-offset:3px;cursor:pointer;transition:background .15s,outline-color .15s;border-radius:3px}',
-    '.eb-edit [data-edit]:hover{background:rgba(169,127,69,.14);outline-color:#A97F45}',
-    '.eb-edit [data-edit]::after{content:"✏️";font-size:11px;opacity:.6;margin:0 4px;vertical-align:super}',
-    '.eb-hint{position:fixed;bottom:88px;left:170px;z-index:9998;background:rgba(28,28,26,.92);color:#fff;font-size:12px;font-weight:600;padding:9px 14px;border-radius:8px;max-width:220px;line-height:1.5}',
+    '.eb-banner{position:fixed;top:0;left:0;right:0;z-index:9997;background:#7A1F1F;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:8px 12px;letter-spacing:.2px}',
+    'body.eb-has-banner{padding-top:36px}',
+    '.eb-bar{position:fixed;bottom:20px;left:20px;z-index:9998;display:flex;flex-direction:column;gap:10px;align-items:flex-start}',
+    '.eb-b{border:none;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:700;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}',
+    '.eb-b-edit{background:#A97F45;color:#fff}.eb-b-edit:hover{background:#8f6a37}',
+    '.eb-b-exit{background:#1C1C1A;color:#fff}.eb-b-exit:hover{background:#000}',
+    '.eb-b-dash{background:#EDE7DC;color:#2D2D2B}.eb-b-dash:hover{background:#e0d8c9}',
+    '.eb-hint{background:rgba(28,28,26,.92);color:#fff;font-size:12px;font-weight:600;padding:8px 13px;border-radius:8px;max-width:230px;line-height:1.5}',
+    '.eb-edit [data-edit]{outline:2px dashed rgba(169,127,69,.75);outline-offset:3px;cursor:pointer;transition:background .15s,outline-color .15s;border-radius:3px}',
+    '.eb-edit [data-edit]:hover{background:rgba(169,127,69,.16);outline-color:#A97F45}',
+    '.eb-edit [data-edit]::after{content:"\\270F\\FE0F";font-size:11px;opacity:.6;margin:0 4px;vertical-align:super}',
     '.eb-back{position:fixed;inset:0;background:rgba(20,8,8,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}',
     '.eb-modal{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);direction:rtl;max-height:88vh;overflow:auto}',
     '.eb-modal h3{margin:0 0 4px;font-size:17px;color:#7A1F1F}',
@@ -41,27 +45,55 @@
   ].join('\n');
   document.head.appendChild(css);
 
-  // Toggle button
-  var toggle = document.createElement('button');
-  toggle.className = 'eb-toggle';
-  toggle.innerHTML = '✏️ <span>تعديل المحتوى</span>';
-  document.body.appendChild(toggle);
+  var banner = document.createElement('div');
+  banner.className = 'eb-banner';
+  banner.textContent = '🖊️ وضع المعاينة والتعديل — العملاء لا يرون هذه الأدوات';
+  document.body.appendChild(banner);
+  document.body.classList.add('eb-has-banner');
 
-  var hint = null;
-  toggle.addEventListener('click', function () {
-    editing = !editing;
-    document.body.classList.toggle('eb-edit', editing);
-    toggle.querySelector('span').textContent = editing ? 'إنهاء التعديل' : 'تعديل المحتوى';
-    toggle.style.background = editing ? '#7A1F1F' : '#A97F45';
-    if (editing) {
-      hint = document.createElement('div');
-      hint.className = 'eb-hint';
-      hint.textContent = 'دوس على أي نص علشان تعدله';
-      document.body.appendChild(hint);
-    } else if (hint) { hint.remove(); hint = null; }
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    if (/^(https?:|tel:|mailto:|#)/.test(href)) return;
+    if (href.indexOf('/el-banna-dashboard') === 0) return;
+    if (a.hasAttribute('data-edit')) return;
+    try {
+      var u = new URL(href, location.origin);
+      if (u.origin !== location.origin) return;
+      u.searchParams.set('edit', '1');
+      a.setAttribute('href', u.pathname + u.search + u.hash);
+    } catch (e) {}
   });
 
-  // Toast
+  var bar = document.createElement('div');
+  bar.className = 'eb-bar';
+  var hint = document.createElement('div');
+  hint.className = 'eb-hint';
+  hint.textContent = 'دوس على أي نص علشان تعدله';
+  var toggle = document.createElement('button');
+  toggle.className = 'eb-b eb-b-edit';
+  var exitBtn = document.createElement('button');
+  exitBtn.className = 'eb-b eb-b-exit';
+  exitBtn.innerHTML = '👁️ <span>معاينة كزائر</span>';
+  var dash = document.createElement('a');
+  dash.className = 'eb-b eb-b-dash';
+  dash.href = '/el-banna-dashboard';
+  dash.innerHTML = '← <span>لوحة التحكم</span>';
+  bar.appendChild(hint); bar.appendChild(toggle); bar.appendChild(exitBtn); bar.appendChild(dash);
+  document.body.appendChild(bar);
+
+  function setEditing(on) {
+    editing = on;
+    document.body.classList.toggle('eb-edit', editing);
+    toggle.innerHTML = editing ? '✅ <span>إخفاء الأدوات</span>' : '✏️ <span>إظهار الأدوات</span>';
+    hint.style.display = editing ? '' : 'none';
+  }
+  toggle.addEventListener('click', function () { setEditing(!editing); });
+  exitBtn.addEventListener('click', function () {
+    var u = new URL(location.href); u.searchParams.delete('edit');
+    location.href = u.pathname + (u.search || '') + u.hash;
+  });
+  setEditing(true);
+
   var toastTimer;
   function toast(msg, ok) {
     var t = document.querySelector('.eb-toast') || (function () { var e = document.createElement('div'); e.className = 'eb-toast'; document.body.appendChild(e); return e; })();
@@ -70,14 +102,12 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
 
-  // Update every element that shares this key (keeps footer + page in sync)
   function applyToDom(key, ar, en) {
     var l = lang();
     document.querySelectorAll('[data-edit="' + key + '"]').forEach(function (el) {
       if (ar !== undefined) el.dataset.ar = ar;
       if (en !== undefined) el.dataset.en = en;
       var val = (l === 'en' && en !== undefined && en !== '') ? en : ar;
-      // replace the element's first text node, preserving child icons/arrows
       var tn = null;
       for (var i = 0; i < el.childNodes.length; i++) {
         if (el.childNodes[i].nodeType === 3 && el.childNodes[i].nodeValue.trim() !== '') { tn = el.childNodes[i]; break; }
@@ -86,7 +116,6 @@
     });
   }
 
-  // Click a text → open editor
   document.addEventListener('click', function (e) {
     if (!editing) return;
     var el = e.target.closest('[data-edit]');

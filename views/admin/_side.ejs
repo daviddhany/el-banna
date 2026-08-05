@@ -24,6 +24,9 @@
     <% } %>
     <div class="a-nav-divider"></div>
     <a href="/" target="_blank">🌐 عرض الموقع</a>
+    <% if(!admin || ['super_admin','admin','manager'].includes(admin.role)){ %>
+    <a href="/?edit=1" target="_blank">🖊️ تعديل نصوص الموقع (معاينة)</a>
+    <% } %>
   </nav>
   <div class="a-side-footer">
     <div class="user-info"><%= admin && admin.username ? admin.username : '' %> · <%= admin && admin.role ? admin.role : '' %></div>
