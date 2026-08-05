@@ -46,10 +46,24 @@ app.use(session({
 }));
 app.use((req, res, next) => { res.setHeader('X-Content-Type-Options', 'nosniff'); next(); });
 
+const Setting = require('./models/Setting');
+const HOME_TEXT = require('./config/homeText');
+
 app.locals.formatPrice = n => Number(n || 0).toLocaleString('ar-EG') + ' جنيه';
-app.use((req, res, next) => {
+app.use(async (req, res, next) => {
   res.locals.admin = req.session.admin;
   res.locals.cartCount = Array.isArray(req.session.cart) ? req.session.cart.length : 0;
+  res.locals.homeDefaults = HOME_TEXT.defaults;
+  res.locals.canEditContent = !!(req.session.admin && ['manager', 'admin', 'super_admin'].includes(req.session.admin.role));
+  // Make site settings available to every page (footer reads edited text everywhere)
+  if (!req.path.startsWith('/public')) {
+    try {
+      res.locals.settings = await Setting.findOneAndUpdate(
+        { key: 'site' }, { $setOnInsert: { key: 'site' } },
+        { new: true, upsert: true, setDefaultsOnInsert: true }
+      ).lean();
+    } catch (e) { res.locals.settings = res.locals.settings || {}; }
+  }
   next();
 });
 app.use('/', require('./routes/store'));

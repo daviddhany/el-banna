@@ -374,6 +374,30 @@ router.post('/settings', auth, requireRole('manager', 'admin'), upload.array('he
   }
 });
 
+// Inline "click-to-edit" — save a single home/footer/hero text field
+const HERO_KEYS = { heroEyebrow: 1, heroTitle: 1, heroSubtitle: 1, heroPrimaryText: 1 };
+router.post('/api/home-text', auth, requireRole('manager', 'admin'), async (req, res) => {
+  try {
+    const key = String(req.body.key || '');
+    const ar = req.body.ar != null ? String(req.body.ar) : '';
+    const en = req.body.en != null ? String(req.body.en) : undefined;
+    const set = {};
+    if (HOME_TEXT.defaults[key]) {
+      set['home.' + key] = ar;
+      if (en !== undefined && !HOME_TEXT.defaults[key].single) set['home.' + key + 'En'] = en;
+    } else if (HERO_KEYS[key]) {
+      set[key] = ar;
+      if (en !== undefined) set[key + 'En'] = en;
+    } else {
+      return res.status(400).json({ ok: false, error: 'unknown key' });
+    }
+    await Setting.updateOne({ key: 'site' }, { $set: set }, { upsert: true });
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 router.get('/products/new', auth, requireRole('manager', 'admin'), async (req, res) => {
   const settings = await getSiteSettings();
   res.render('admin/form', { product: null, settings, title: 'إضافة منتج' });

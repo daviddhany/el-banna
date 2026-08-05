@@ -76,6 +76,13 @@ const sections = [
       { key: 'ctaPrimary', ar: 'زيارة المعرض', en: 'Visit the Showroom' },
       { key: 'ctaSecondary', ar: 'تصفح المنتجات', en: 'Browse Products' }
     ]
+  },
+  {
+    label: '🔻 الفوتر (أسفل كل الصفحات)',
+    items: [
+      { key: 'footerAbout', ar: 'ملابس رجالي بأرقى الخامات المصرية — قطن الجيزة والكتان النيلي.', en: 'Men\'s clothing in the finest Egyptian fabrics — Giza cotton and Nilotic linen.', long: true },
+      { key: 'footerRights', ar: '© 2025 EL BANNA Casual Wear — صُنع في مصر', en: '© 2025 EL BANNA Casual Wear — Crafted in Egypt' }
+    ]
   }
 ];
 

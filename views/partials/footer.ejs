@@ -4,21 +4,30 @@
 <!-- Toast -->
 <div class="m-toast" id="mToast"></div>
 
+<%# ── Footer editable texts (fv = Arabic, fvEn = English, with config fallbacks) ── %>
+<% var FHD = (typeof homeDefaults!=='undefined'&&homeDefaults)||{}; var FH = (typeof settings!=='undefined'&&settings&&settings.home)||{}; %>
+<% function fv(k){ var v=FH[k]; if(v!==undefined&&v!=='') return v; var d=FHD[k]; return d?d.ar:''; } %>
+<% function fvEn(k){ var d=FHD[k]||{}; if(d.single) return fv(k); var v=FH[k+'En']; if(v!==undefined&&v!=='') return v; return d.en!==undefined?d.en:fv(k); } %>
+
 <!-- FOOTER -->
 <footer class="m-footer" id="contact">
   <div class="m-footer-logo">EL BANNA</div>
-  <p data-i18n="footerText">نص تجريبي يوضح مكان وصف البراند هنا — يمكن استبداله لاحقًا من لوحة التحكم</p>
-  <p>📍 عنوان تجريبي — استبدله بعنوانك الفعلي</p>
-  <p>🕐 ساعات عمل تجريبية &nbsp;|&nbsp; 📞 رقم تواصل تجريبي</p>
+  <p data-edit="footerAbout" data-ar="<%= fv('footerAbout') %>" data-en="<%= fvEn('footerAbout') %>"><%= fv('footerAbout') %></p>
+  <p>📍 <span data-edit="showroomAddress" data-ar="<%= fv('showroomAddress') %>" data-en="<%= fvEn('showroomAddress') %>"><%= fv('showroomAddress') %></span></p>
+  <p>🕐 <span data-edit="showroomHours" data-ar="<%= fv('showroomHours') %>" data-en="<%= fvEn('showroomHours') %>"><%= fv('showroomHours') %></span> &nbsp;|&nbsp; 📞 <a href="tel:<%= fv('showroomPhone') %>" dir="ltr" data-edit="showroomPhone" data-single="1"><%= fv('showroomPhone') %></a></p>
   <div class="m-footer-links">
-    <a href="https://www.facebook.com/elbannawear/" target="_blank">Facebook</a>
-    <a href="https://goo.gl/maps/7JmcnosW3Py" target="_blank">Google Maps</a>
-    <a href="tel:01203530006">اتصل بنا</a>
-    <a href="/el-banna-dashboard/login">لوحة التحكم</a>
+    <a href="<%= fv('showroomFacebook') %>" target="_blank">Facebook</a>
+    <a href="<%= fv('showroomMaps') %>" target="_blank">Google Maps</a>
+    <a href="tel:<%= fv('showroomPhone') %>" data-ar="اتصل بنا" data-en="Call us">اتصل بنا</a>
+    <a href="/el-banna-dashboard/login" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
   </div>
-  <p style="margin-top:14px;font-size:11px;opacity:.4">© 2025 EL BANNA Casual Wear — Crafted in Egypt</p>
+  <p style="margin-top:14px;font-size:11px;opacity:.5" data-edit="footerRights" data-ar="<%= fv('footerRights') %>" data-en="<%= fvEn('footerRights') %>"><%= fv('footerRights') %></p>
 </footer>
 
-<script src="/public/js/main.js?v=20260727"></script>
+<script src="/public/js/main.js?v=20260805"></script>
+<% if(typeof canEditContent!=='undefined' && canEditContent){ %>
+<script>window.__EDIT_DEFAULTS__ = <%- JSON.stringify(homeDefaults||{}) %>;</script>
+<script src="/public/js/edit.js?v=20260805"></script>
+<% } %>
 </body>
 </html>

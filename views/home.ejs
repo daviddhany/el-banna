@@ -18,10 +18,10 @@
   <% } %>
   <div class="m-hero-overlay"></div>
   <div class="m-hero-content">
-    <div class="m-hero-eyebrow" data-ar="<%= settings.heroEyebrow||'EL BANNA CASUAL WEAR' %>" data-en="<%= settings.heroEyebrowEn||settings.heroEyebrow||'EL BANNA CASUAL WEAR' %>"><%= settings.heroEyebrow||'EL BANNA CASUAL WEAR' %></div>
-    <h1 data-ar="<%= settings.heroTitle||'Nilotic Modernism' %>" data-en="<%= settings.heroTitleEn||settings.heroTitle||'Nilotic Modernism' %>"><%= settings.heroTitle||'Nilotic Modernism' %></h1>
-    <p data-ar="<%= settings.heroSubtitle||'' %>" data-en="<%= settings.heroSubtitleEn||settings.heroSubtitle||'' %>"><%= settings.heroSubtitle||'نص تجريبي يوضح وصف البراند هنا — استبدله بالنص النهائي لاحقًا.' %></p>
-    <a class="m-hero-btn" href="/products"><span data-ar="<%= settings.heroPrimaryText||'تسوق الآن' %>" data-en="<%= settings.heroPrimaryTextEn||settings.heroPrimaryText||'Shop Now' %>"><%= settings.heroPrimaryText||'تسوق الآن' %></span> →</a>
+    <div class="m-hero-eyebrow" data-edit="heroEyebrow" data-ar="<%= settings.heroEyebrow||'EL BANNA CASUAL WEAR' %>" data-en="<%= settings.heroEyebrowEn||settings.heroEyebrow||'EL BANNA CASUAL WEAR' %>"><%= settings.heroEyebrow||'EL BANNA CASUAL WEAR' %></div>
+    <h1 data-edit="heroTitle" data-ar="<%= settings.heroTitle||'Nilotic Modernism' %>" data-en="<%= settings.heroTitleEn||settings.heroTitle||'Nilotic Modernism' %>"><%= settings.heroTitle||'Nilotic Modernism' %></h1>
+    <p data-edit="heroSubtitle" data-ar="<%= settings.heroSubtitle||'' %>" data-en="<%= settings.heroSubtitleEn||settings.heroSubtitle||'' %>"><%= settings.heroSubtitle||'نص تجريبي يوضح وصف البراند هنا — استبدله بالنص النهائي لاحقًا.' %></p>
+    <a class="m-hero-btn" href="/products"><span data-edit="heroPrimaryText" data-ar="<%= settings.heroPrimaryText||'تسوق الآن' %>" data-en="<%= settings.heroPrimaryTextEn||settings.heroPrimaryText||'Shop Now' %>"><%= settings.heroPrimaryText||'تسوق الآن' %></span> →</a>
   </div>
   <% if(heroImgs.length>1){ %>
     <button class="m-hero-arrow m-hero-prev" id="heroPrev">‹</button>
@@ -32,26 +32,26 @@
 
 <!-- TRUST STRIP -->
 <div class="m-trust">
-  <div class="m-trust-item"><span>🌿</span><span data-ar="<%= hv('trust1') %>" data-en="<%= hvEn('trust1') %>"><%= hv('trust1') %></span></div>
-  <div class="m-trust-item"><span>🚚</span> <span data-ar="<%= hv('trust2') %>" data-en="<%= hvEn('trust2') %>"><%= hv('trust2') %></span></div>
-  <div class="m-trust-item"><span>📍</span><span data-ar="<%= hv('trust3') %>" data-en="<%= hvEn('trust3') %>"><%= hv('trust3') %></span></div>
-  <div class="m-trust-item"><span>🔒</span><span data-ar="<%= hv('trust4') %>" data-en="<%= hvEn('trust4') %>"><%= hv('trust4') %></span></div>
+  <div class="m-trust-item"><span>🌿</span><span data-edit="trust1" data-ar="<%= hv('trust1') %>" data-en="<%= hvEn('trust1') %>"><%= hv('trust1') %></span></div>
+  <div class="m-trust-item"><span>🚚</span> <span data-edit="trust2" data-ar="<%= hv('trust2') %>" data-en="<%= hvEn('trust2') %>"><%= hv('trust2') %></span></div>
+  <div class="m-trust-item"><span>📍</span><span data-edit="trust3" data-ar="<%= hv('trust3') %>" data-en="<%= hvEn('trust3') %>"><%= hv('trust3') %></span></div>
+  <div class="m-trust-item"><span>🔒</span><span data-edit="trust4" data-ar="<%= hv('trust4') %>" data-en="<%= hvEn('trust4') %>"><%= hv('trust4') %></span></div>
 </div>
 
 <!-- FEATURED PRODUCTS -->
 <% const featured = products.filter(p=>p.featured||p.bestSeller).slice(0,6); const toShow = featured.length ? featured : products.slice(0,6); %>
 <% if(toShow.length){ %>
 <div class="m-section-title">
-  <div class="m-section-eyebrow" data-ar="<%= hv('featuredEyebrow') %>" data-en="<%= hvEn('featuredEyebrow') %>"><%= hv('featuredEyebrow') %></div>
-  <h2 data-ar="<%= hv('featuredTitle') %>" data-en="<%= hvEn('featuredTitle') %>"><%= hv('featuredTitle') %></h2>
-  <p data-ar="<%= hv('featuredText') %>" data-en="<%= hvEn('featuredText') %>"><%= hv('featuredText') %></p>
+  <div class="m-section-eyebrow" data-edit="featuredEyebrow" data-ar="<%= hv('featuredEyebrow') %>" data-en="<%= hvEn('featuredEyebrow') %>"><%= hv('featuredEyebrow') %></div>
+  <h2 data-edit="featuredTitle" data-ar="<%= hv('featuredTitle') %>" data-en="<%= hvEn('featuredTitle') %>"><%= hv('featuredTitle') %></h2>
+  <p data-edit="featuredText" data-ar="<%= hv('featuredText') %>" data-en="<%= hvEn('featuredText') %>"><%= hv('featuredText') %></p>
 </div>
 <div style="max-width:1400px;margin:0 auto;padding:0 3% 40px">
   <div class="m-grid">
     <% toShow.forEach(p=>{ %><%- include('partials/card',{p}) %><% }) %>
   </div>
   <div style="text-align:center;margin-top:28px">
-    <a href="/products" class="m-btn-green" data-ar="<%= hv('featuredBtn') %> ←" data-en="<%= hvEn('featuredBtn') %> →"><%= hv('featuredBtn') %> ←</a>
+    <a href="/products" class="m-btn-green" data-edit="featuredBtn" data-ar="<%= hv('featuredBtn') %>" data-en="<%= hvEn('featuredBtn') %>"><%= hv('featuredBtn') %> <span style="opacity:.7">←</span></a>
   </div>
 </div>
 <% } %>
@@ -62,8 +62,8 @@
 <% const visibleCats = (settings.categoryOptions&&settings.categoryOptions.length ? settings.categoryOptions : cats).slice(0,4); %>
 <% if(visibleCats.length){ %>
 <div class="m-section-title">
-  <div class="m-section-eyebrow" data-ar="<%= hv('categoriesEyebrow') %>" data-en="<%= hvEn('categoriesEyebrow') %>"><%= hv('categoriesEyebrow') %></div>
-  <h2 data-ar="<%= hv('categoriesTitle') %>" data-en="<%= hvEn('categoriesTitle') %>"><%= hv('categoriesTitle') %></h2>
+  <div class="m-section-eyebrow" data-edit="categoriesEyebrow" data-ar="<%= hv('categoriesEyebrow') %>" data-en="<%= hvEn('categoriesEyebrow') %>"><%= hv('categoriesEyebrow') %></div>
+  <h2 data-edit="categoriesTitle" data-ar="<%= hv('categoriesTitle') %>" data-en="<%= hvEn('categoriesTitle') %>"><%= hv('categoriesTitle') %></h2>
 </div>
 <div class="m-cat-banners">
   <% visibleCats.forEach((catName,i)=>{ const catEn = catEnMap[catName]||(settings.categoryOptionsEn&&settings.categoryOptionsEn[i])||toCatEn(catName); const catProd = products.find(p=>p.category===catName); const catImg = (catProd&&catProd.images&&catProd.images[0])||''; %>
@@ -83,8 +83,8 @@
 <% const newProds = products.filter(p=>p.newArrival); %>
 <% if(newProds.length){ %>
 <div class="m-section-title" id="new">
-  <div class="m-section-eyebrow" data-ar="<%= hv('newEyebrow') %>" data-en="<%= hvEn('newEyebrow') %>"><%= hv('newEyebrow') %></div>
-  <h2 data-ar="<%= hv('newText') %>" data-en="<%= hvEn('newText') %>"><%= hv('newText') %></h2>
+  <div class="m-section-eyebrow" data-edit="newEyebrow" data-ar="<%= hv('newEyebrow') %>" data-en="<%= hvEn('newEyebrow') %>"><%= hv('newEyebrow') %></div>
+  <h2 data-edit="newText" data-ar="<%= hv('newText') %>" data-en="<%= hvEn('newText') %>"><%= hv('newText') %></h2>
 </div>
 <div style="max-width:1400px;margin:0 auto;padding:0 3% 40px">
   <div class="m-grid">
@@ -96,14 +96,14 @@
 <!-- SHOWROOM / CONTACT -->
 <div class="m-showroom">
   <div class="m-showroom-body" id="contact">
-    <div class="m-section-eyebrow" data-ar="<%= hv('showroomEyebrow') %>" data-en="<%= hvEn('showroomEyebrow') %>"><%= hv('showroomEyebrow') %></div>
-    <div class="m-hours-pill"><span class="m-hours-dot"></span> <span data-ar="<%= hv('showroomHours') %>" data-en="<%= hvEn('showroomHours') %>"><%= hv('showroomHours') %></span></div>
-    <h2 data-ar="<%= hv('showroomTitle') %>" data-en="<%= hvEn('showroomTitle') %>"><%= hv('showroomTitle') %></h2>
-    <p data-ar="<%= hv('showroomText') %>" data-en="<%= hvEn('showroomText') %>"><%= hv('showroomText') %></p>
+    <div class="m-section-eyebrow" data-edit="showroomEyebrow" data-ar="<%= hv('showroomEyebrow') %>" data-en="<%= hvEn('showroomEyebrow') %>"><%= hv('showroomEyebrow') %></div>
+    <div class="m-hours-pill"><span class="m-hours-dot"></span> <span data-edit="showroomHours" data-ar="<%= hv('showroomHours') %>" data-en="<%= hvEn('showroomHours') %>"><%= hv('showroomHours') %></span></div>
+    <h2 data-edit="showroomTitle" data-ar="<%= hv('showroomTitle') %>" data-en="<%= hvEn('showroomTitle') %>"><%= hv('showroomTitle') %></h2>
+    <p data-edit="showroomText" data-ar="<%= hv('showroomText') %>" data-en="<%= hvEn('showroomText') %>"><%= hv('showroomText') %></p>
     <div class="m-contact-rows">
-      <div class="m-contact-row"><span class="m-contact-icon">📍</span><span data-ar="<%= hv('showroomAddress') %>" data-en="<%= hvEn('showroomAddress') %>"><%= hv('showroomAddress') %></span></div>
-      <div class="m-contact-row"><span class="m-contact-icon">🕐</span><span data-ar="<%= hv('showroomHours') %>" data-en="<%= hvEn('showroomHours') %>"><%= hv('showroomHours') %></span></div>
-      <div class="m-contact-row"><span class="m-contact-icon">📞</span><a href="tel:<%= hv('showroomPhone') %>" dir="ltr"><%= hv('showroomPhone') %></a></div>
+      <div class="m-contact-row"><span class="m-contact-icon">📍</span><span data-edit="showroomAddress" data-ar="<%= hv('showroomAddress') %>" data-en="<%= hvEn('showroomAddress') %>"><%= hv('showroomAddress') %></span></div>
+      <div class="m-contact-row"><span class="m-contact-icon">🕐</span><span data-edit="showroomHours" data-ar="<%= hv('showroomHours') %>" data-en="<%= hvEn('showroomHours') %>"><%= hv('showroomHours') %></span></div>
+      <div class="m-contact-row"><span class="m-contact-icon">📞</span><a href="tel:<%= hv('showroomPhone') %>" dir="ltr" data-edit="showroomPhone" data-single="1"><%= hv('showroomPhone') %></a></div>
       <div class="m-contact-row"><span class="m-contact-icon">📘</span><a href="<%= hv('showroomFacebook') %>" target="_blank">facebook.com/elbannawear</a></div>
       <div class="m-contact-row"><span class="m-contact-icon">🗺️</span><a href="<%= hv('showroomMaps') %>" target="_blank" data-ar="افتح في Google Maps" data-en="Open in Google Maps">افتح في Google Maps</a></div>
     </div>
@@ -116,36 +116,36 @@
 
 <!-- TESTIMONIALS -->
 <div class="m-section-title" style="margin-bottom:28px">
-  <div class="m-section-eyebrow" data-ar="<%= hv('reviewsEyebrow') %>" data-en="<%= hvEn('reviewsEyebrow') %>"><%= hv('reviewsEyebrow') %></div>
-  <h2 data-ar="<%= hv('reviewsTitle') %>" data-en="<%= hvEn('reviewsTitle') %>"><%= hv('reviewsTitle') %></h2>
+  <div class="m-section-eyebrow" data-edit="reviewsEyebrow" data-ar="<%= hv('reviewsEyebrow') %>" data-en="<%= hvEn('reviewsEyebrow') %>"><%= hv('reviewsEyebrow') %></div>
+  <h2 data-edit="reviewsTitle" data-ar="<%= hv('reviewsTitle') %>" data-en="<%= hvEn('reviewsTitle') %>"><%= hv('reviewsTitle') %></h2>
 </div>
 <div class="m-testimonials">
   <div class="m-test-grid">
     <div class="m-test-card">
       <div class="m-test-stars">★★★★★</div>
-      <p class="m-test-text" data-ar="<%= hv('review1') %>" data-en="<%= hvEn('review1') %>"><%= hv('review1') %></p>
-      <div class="m-test-author" data-ar="<%= hv('reviewName1') %>" data-en="<%= hvEn('reviewName1') %>"><%= hv('reviewName1') %></div>
+      <p class="m-test-text" data-edit="review1" data-ar="<%= hv('review1') %>" data-en="<%= hvEn('review1') %>"><%= hv('review1') %></p>
+      <div class="m-test-author" data-edit="reviewName1" data-ar="<%= hv('reviewName1') %>" data-en="<%= hvEn('reviewName1') %>"><%= hv('reviewName1') %></div>
     </div>
     <div class="m-test-card">
       <div class="m-test-stars">★★★★★</div>
-      <p class="m-test-text" data-ar="<%= hv('review2') %>" data-en="<%= hvEn('review2') %>"><%= hv('review2') %></p>
-      <div class="m-test-author" data-ar="<%= hv('reviewName2') %>" data-en="<%= hvEn('reviewName2') %>"><%= hv('reviewName2') %></div>
+      <p class="m-test-text" data-edit="review2" data-ar="<%= hv('review2') %>" data-en="<%= hvEn('review2') %>"><%= hv('review2') %></p>
+      <div class="m-test-author" data-edit="reviewName2" data-ar="<%= hv('reviewName2') %>" data-en="<%= hvEn('reviewName2') %>"><%= hv('reviewName2') %></div>
     </div>
     <div class="m-test-card">
       <div class="m-test-stars">★★★★★</div>
-      <p class="m-test-text" data-ar="<%= hv('review3') %>" data-en="<%= hvEn('review3') %>"><%= hv('review3') %></p>
-      <div class="m-test-author" data-ar="<%= hv('reviewName3') %>" data-en="<%= hvEn('reviewName3') %>"><%= hv('reviewName3') %></div>
+      <p class="m-test-text" data-edit="review3" data-ar="<%= hv('review3') %>" data-en="<%= hvEn('review3') %>"><%= hv('review3') %></p>
+      <div class="m-test-author" data-edit="reviewName3" data-ar="<%= hv('reviewName3') %>" data-en="<%= hvEn('reviewName3') %>"><%= hv('reviewName3') %></div>
     </div>
   </div>
 </div>
 
 <!-- CTA -->
 <div class="m-cta">
-  <h2 data-ar="<%= hv('ctaTitle') %>" data-en="<%= hvEn('ctaTitle') %>"><%= hv('ctaTitle') %></h2>
-  <p data-ar="<%= hv('ctaText') %>" data-en="<%= hvEn('ctaText') %>"><%= hv('ctaText') %></p>
+  <h2 data-edit="ctaTitle" data-ar="<%= hv('ctaTitle') %>" data-en="<%= hvEn('ctaTitle') %>"><%= hv('ctaTitle') %></h2>
+  <p data-edit="ctaText" data-ar="<%= hv('ctaText') %>" data-en="<%= hvEn('ctaText') %>"><%= hv('ctaText') %></p>
   <div class="m-cta-btns">
-    <a href="<%= hv('showroomMaps') %>" target="_blank" class="m-btn-green" data-ar="<%= hv('ctaPrimary') %>" data-en="<%= hvEn('ctaPrimary') %>"><%= hv('ctaPrimary') %></a>
-    <a href="/products" class="m-btn-outline-green" data-ar="<%= hv('ctaSecondary') %>" data-en="<%= hvEn('ctaSecondary') %>"><%= hv('ctaSecondary') %></a>
+    <a href="<%= hv('showroomMaps') %>" target="_blank" class="m-btn-green" data-edit="ctaPrimary" data-ar="<%= hv('ctaPrimary') %>" data-en="<%= hvEn('ctaPrimary') %>"><%= hv('ctaPrimary') %></a>
+    <a href="/products" class="m-btn-outline-green" data-edit="ctaSecondary" data-ar="<%= hv('ctaSecondary') %>" data-en="<%= hvEn('ctaSecondary') %>"><%= hv('ctaSecondary') %></a>
   </div>
 </div>
 
